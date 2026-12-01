@@ -1,0 +1,267 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile } from '../data/profile';
+---
+
+<Layout>
+  <div class="page">
+    <!-- Minimal Header -->
+    <header class="top" id="top">
+      <div class="identity">
+        <h1>{profile.name}</h1>
+        <p>Senior Product Designer · Amsterdam</p>
+      </div>
+
+      <nav class="nav" aria-label="Navigation">
+        <a href="#work">Work</a>
+        <a href="#holdings">Experience</a>
+        <a href="#writing">Writing</a>
+        <button type="button" class="nav__btn" data-copy-email={profile.email}>Email</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Calm Editorial Intro -->
+      <section class="intro">
+        <p class="intro__lead">
+          I turn complex product problems into clear interfaces—and build AI-ready design systems that help teams ship consistently.
+        </p>
+
+        <p>
+          Senior Product Designer based in Amsterdam with <strong>14+ years</strong> across fintech, e-commerce, and mobile. At <strong>iyzico</strong>, I contributed to payment products and a shared design system used by <strong>40,000+ websites</strong>; at <strong>Hipo</strong>, I designed web3 and fintech products including <strong>Tinyman</strong> and <strong>Meld Gold</strong>.
+        </p>
+
+        <p>
+          Most recently through <strong>Okti</strong>, I partnered with <strong>BtcTurk</strong> and <strong>Flowla</strong> on AI adaptation—building AI-ready design systems paired with <strong>DESIGN.md</strong> specs, agent skill files, and structured environments so product teams can generate consistent, on-brand interfaces with AI. Currently open to Senior Product Designer roles in Amsterdam.
+        </p>
+
+        <div class="links">
+          <button
+            type="button"
+            class="copy-link"
+            data-copy-email={profile.email}
+            title="Click to copy email"
+          >
+            {profile.email}
+          </button>
+          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">Medium</a>
+          <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a>
+        </div>
+      </section>
+
+      <!-- Selected Work -->
+      <section class="block" id="work">
+        <div class="block__title">
+          <span>Selected Work</span>
+          <span>Click to expand</span>
+        </div>
+
+        <div class="list">
+          {profile.cases.map((c, idx) => (
+            <details class="item" open={Boolean(c.image)}>
+              <summary>
+                <span class="item__main">
+                  <span class="item__name">{c.company}</span>
+                  <span class="item__sub">{c.title}</span>
+                </span>
+                <span class="item__meta">{c.years}</span>
+              </summary>
+
+              <div class="item__body">
+                {c.image && (
+                  <button
+                    type="button"
+                    class="work-shot"
+                    data-lightbox={c.image}
+                    data-lightbox-alt={c.imageAlt || c.title}
+                    aria-label={`Zoom ${c.company} preview`}
+                  >
+                    <img
+                      src={c.image}
+                      alt={c.imageAlt || c.title}
+                      width={c.imageWidth}
+                      height={c.imageHeight}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </button>
+                )}
+                <p>{c.brief.challenge}</p>
+                <ul>
+                  {c.brief.approach.map((step) => (
+                    <li>{step}</li>
+                  ))}
+                </ul>
+                <p class="item__note">
+                  Outcome: {c.brief.outcome}
+                </p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Experience (#holdings) -->
+      <section class="block" id="holdings">
+        <div class="block__title">
+          <span>Experience</span>
+          <span>2012 — 2026</span>
+        </div>
+
+        <div class="list">
+          {profile.holdings.map((h) => (
+            <details class="item">
+              <summary>
+                <span class="item__main">
+                  <span class="item__name">{h.company}</span>
+                  <span class="item__sub">{h.role}</span>
+                </span>
+                <span class="item__meta">{h.years.split(' · ')[0]}</span>
+              </summary>
+
+              <div class="item__body">
+                <p>{h.summary}</p>
+                <ul>
+                  {h.highlights.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+                <p class="item__note">{h.location} · {h.outcome}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Writing & Background -->
+      <section class="block" id="writing">
+        <div class="block__title">
+          <span>Writing &amp; Background</span>
+        </div>
+
+        <dl class="rows">
+          <div class="kv">
+            <dt>Publication</dt>
+            <dd>
+              <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">
+                Kiki &amp; Bouba Effekt on Typography
+              </a>{' '}
+              <span>— Medium</span>
+            </dd>
+          </div>
+          <div class="kv">
+            <dt>Focus</dt>
+            <dd>AI-Ready Design Systems (DESIGN.md &amp; Agent Skills), Fintech &amp; Payments, UX Strategy</dd>
+          </div>
+          <div class="kv">
+            <dt>AI Environment</dt>
+            <dd>
+              <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a> ·{' '}
+              <a href="/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>{' '}
+              <span>— Machine-readable spec &amp; agent skill for this site</span>
+            </dd>
+          </div>
+          <div class="kv">
+            <dt>Education</dt>
+            <dd>
+              Kocaeli Üniversitesi <span>— Civil Engineering (2010—2014)</span>
+            </dd>
+          </div>
+          <div class="kv">
+            <dt>Languages</dt>
+            <dd>Turkish, English, Dutch <span>(Elementary)</span></dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <!-- Quiet Footer -->
+    <footer class="foot" id="contact">
+      <span>{profile.name} · Amsterdam</span>
+      <div class="foot__links">
+        <button type="button" class="foot__btn" data-copy-email={profile.email}>{profile.email}</button>
+        <a href={`tel:${profile.phoneHref}`}>{profile.phone}</a>
+        <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Minimal Image Lightbox -->
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
+    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
+      ×
+    </button>
+    <img src="" alt="" data-lightbox-img />
+  </dialog>
+
+  <!-- Minimal Clipboard Toast -->
+  <div class="toast" role="status" aria-live="polite" data-toast>
+    <span class="toast__check" aria-hidden="true">✓</span>
+    <span data-toast-text>Copied oktayelipek@gmail.com</span>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var toast = document.querySelector('[data-toast]');
+      var toastText = document.querySelector('[data-toast-text]');
+      var timer;
+
+      function showToast(email) {
+        if (!toast) return;
+        if (toastText) toastText.textContent = 'Copied ' + email;
+        toast.classList.add('is-visible');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 1900);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          resolve();
+        });
+      }
+
+      document.querySelectorAll('[data-copy-email]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var email = el.dataset.copyEmail;
+          if (!email) return;
+          copyText(email).then(function () {
+            el.classList.add('is-copied');
+            showToast(email);
+            setTimeout(function () {
+              el.classList.remove('is-copied');
+            }, 1200);
+          });
+        });
+      });
+
+      var lb = document.querySelector('[data-lightbox-dialog]');
+      var lbImg = document.querySelector('[data-lightbox-img]');
+      if (lb && lbImg) {
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            lbImg.src = btn.dataset.lightbox;
+            lbImg.alt = btn.dataset.lightboxAlt || '';
+            lb.showModal();
+          });
+        });
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) lb.close();
+        });
+      }
+    })();
+  </script>
+</Layout>
