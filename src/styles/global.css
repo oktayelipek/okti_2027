@@ -211,6 +211,11 @@ a:hover {
   align-items: baseline;
 }
 
+.block__title h2 {
+  font: inherit;
+  color: inherit;
+}
+
 /* Clean Accordion Lists (Work & Experience) */
 .list {
   display: grid;

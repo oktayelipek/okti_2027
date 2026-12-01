@@ -7,25 +7,79 @@ interface Props {
   description?: string;
 }
 
-const { title = 'Oktay Elipek | Senior Product Designer', description = profile.description } = Astro.props;
+const {
+  title = 'Oktay Elipek | Senior Product Designer in Amsterdam',
+  description = 'Senior Product Designer in Amsterdam with 14+ years in fintech, e-commerce, and AI-ready design systems. Work for BtcTurk, Flowla, Tinyman, Meld Gold, iyzico.',
+} = Astro.props;
 
-const personSchema = {
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  jobTitle: 'Senior Product Designer',
-  url: profile.websiteUrl,
-  email: `mailto:${profile.email}`,
-  sameAs: [profile.linkedinUrl, profile.mediumUrl],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Amsterdam',
-    addressCountry: 'NL',
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Kocaeli Üniversitesi',
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${profile.websiteUrl}/#website`,
+      url: `${profile.websiteUrl}/`,
+      name: profile.name,
+      inLanguage: 'en',
+      publisher: { '@id': `${profile.websiteUrl}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${profile.websiteUrl}/#profilepage`,
+      url: `${profile.websiteUrl}/`,
+      name: title,
+      description,
+      inLanguage: 'en',
+      dateModified: '2026-12-01',
+      isPartOf: { '@id': `${profile.websiteUrl}/#website` },
+      mainEntity: { '@id': `${profile.websiteUrl}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${profile.websiteUrl}/#person`,
+      name: profile.name,
+      alternateName: 'Okti',
+      jobTitle: 'Senior Product Designer',
+      description,
+      url: `${profile.websiteUrl}/`,
+      image: `${profile.websiteUrl}/og.png`,
+      email: `mailto:${profile.email}`,
+      telephone: profile.phone,
+      sameAs: [
+        profile.linkedinUrl,
+        profile.mediumUrl,
+        'https://github.com/oktayelipek',
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Amsterdam',
+        addressRegion: 'North Holland',
+        addressCountry: 'NL',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Kocaeli Üniversitesi',
+      },
+      knowsLanguage: ['Turkish', 'English', 'Dutch'],
+      knowsAbout: [
+        'Product Design',
+        'Design Systems',
+        'AI-Ready Design Systems',
+        'DESIGN.md',
+        'Fintech UX',
+        'Payments UX',
+        'UX Research',
+        'Interaction Design',
+        'Figma',
+      ],
+    },
+    {
+      '@type': 'Article',
+      headline: 'Kiki & Bouba Effekt on Typography',
+      url: profile.mediumUrl,
+      author: { '@id': `${profile.websiteUrl}/#person` },
+    },
+  ],
 };
 ---
 
@@ -36,19 +90,31 @@ const personSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={profile.websiteUrl + '/'} />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={`${profile.websiteUrl}/`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="theme-color" content="#FAFAF9" />
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={profile.websiteUrl + '/'} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:url" content={`${profile.websiteUrl}/`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={profile.websiteUrl + '/og.png'} />
+    <meta property="og:image" content={`${profile.websiteUrl}/og.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Oktay Elipek, Senior Product Designer in Amsterdam specializing in AI-ready design systems and fintech." />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={profile.websiteUrl + '/og.png'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${profile.websiteUrl}/og.png`} />
+    <meta name="twitter:image:alt" content="Oktay Elipek, Senior Product Designer in Amsterdam" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,7 +123,7 @@ const personSchema = {
       rel="stylesheet"
     />
 
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <slot />

@@ -1,0 +1,32 @@
+# Oktay Elipek (okti.design)
+
+Senior Product Designer based in Amsterdam, Netherlands, with 14+ years of experience across fintech, payments, e-commerce, and mobile products.
+
+## Focus Areas
+
+- AI-ready design systems: Figma libraries, variables, tokens, DESIGN.md specifications, and agent SKILL.md files that help product teams generate consistent UI with AI.
+- Fintech and payments UX: Checkout flows, consumer wallets, crypto trading, and decentralized exchanges.
+- UX research and conversion optimization: Usability testing, behavioral analysis, prototyping, and design-to-code parity.
+
+## Selected Clients & Experience
+
+- Okti (Dec 2023 - Nov 2026, Amsterdam): Product Designer. Clients include BtcTurk and Flowla for AI-ready design systems, DESIGN.md specs, agent skill files, and AI adaptation.
+- Hipo (Dec 2020 - May 2023, Spain / Remote): Product Designer. Tinyman (Algorand DEX design system and swap flows), Meld Gold (mobile trading app for tokenized gold, silver, and crypto), Pera Wallet, Originals Only.
+- iyzico (Aug 2019 - Oct 2020, Istanbul): Product Designer. Shared payment design system, Checkout Form (40,000+ e-commerce websites), Pay with iyzico, iyzico Wallet for unbanked and underbanked users.
+- WeekCal B.V. (Nov 2018 - Apr 2019, Amsterdam): UI & UX Designer. Native macOS and iOS calendar apps, Apple App Store Featured App and Editor's Pick.
+- n11.com (Nov 2015 - Sep 2018, Istanbul): UI & UX Designer. Market11 redesign lifting buying-process conversion rate by 20%.
+- Userspots (Jan 2015 - Nov 2015), InnovationBox (Apr 2013 - Jan 2015), egnity (Jan 2012 - Mar 2013).
+
+## Machine-Readable Files
+
+- Portfolio: https://okti.design/
+- Design Specification: https://okti.design/DESIGN.md
+- Agent Skill: https://okti.design/SKILL.md
+- Sitemap: https://okti.design/sitemap.xml
+
+## Contact & Profiles
+
+- Email: oktayelipek@gmail.com
+- LinkedIn: https://www.linkedin.com/in/oktayelipek/
+- Medium: https://medium.com/@oktayelipek (Publication: Kiki & Bouba Effekt on Typography)
+- Location: Amsterdam, Netherlands
