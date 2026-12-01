@@ -10,7 +10,7 @@ Use this skill whenever adding pages, case studies, or components to `okti.desig
 ## Source of Truth
 
 1. Read `public/DESIGN.md` for color tokens, typography scale, spacing rhythm, and anti-patterns.
-2. Keep all content data inside `src/data/profile.ts` — never hardcode career entries or links in templates.
+2. Keep all content data inside `src/data/profile.ts`. Never hardcode career entries or links in templates.
 3. Preserve zero-bloat static rendering (`src/pages/index.astro`, `src/styles/global.css`).
 
 ## Authoring Rules

@@ -11,11 +11,13 @@ npm run dev
 
 Open `http://localhost:4321`.
 
-## Editing Content
+## Project Files
 
-- `src/data/profile.ts` — All work, experience, bio, links, and contact details.
-- `src/pages/index.astro` — Page markup.
-- `src/styles/global.css` — Typography, spacing, and print stylesheet.
+- `src/data/profile.ts`: Work, experience, bio, links, and contact details.
+- `src/pages/index.astro`: Page markup.
+- `src/styles/global.css`: Typography, spacing, and print stylesheet.
+- `public/DESIGN.md` and `public/SKILL.md`: Machine-readable design spec and agent skill file.
+- `docs/`: CV and cover letter files (Markdown and PDF).
 
 ## Build & Deploy
 
@@ -23,4 +25,4 @@ Open `http://localhost:4321`.
 npm run build
 ```
 
-Deploys zero-config as a static site to Vercel (`dist/`).
+Deploys as a static site to Vercel (`dist/`).

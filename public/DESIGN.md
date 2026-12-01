@@ -1,4 +1,4 @@
-# DESIGN.md — okti.design
+# DESIGN.md (okti.design)
 
 Design specification and agent ruleset for Oktay Elipek's personal portfolio.
 Authored so both human contributors and AI coding agents produce consistent, restrained UI.
