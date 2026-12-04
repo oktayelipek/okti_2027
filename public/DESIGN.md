@@ -40,6 +40,7 @@ Rule: Do not introduce accent gradients, glowing shadows, or colored pill badges
 
 - Clicking email copies directly to clipboard with a quiet bottom toast (`Copied oktayelipek@gmail.com`). No redundant "Copy" links.
 - Work screenshots open in a minimal native `<dialog>` lightbox on click.
+- Motion stays subtle: short fade-and-rise reveals on scroll and restrained screenshot hover feedback. Respect `prefers-reduced-motion` and keep all content visible without JavaScript.
 - Prefer zero or near-zero client JavaScript; keep static builds under 1s.
 
 ## 6. Anti-Patterns (Do Not Generate)

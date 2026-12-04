@@ -108,6 +108,22 @@ a:hover {
   border-bottom: 1px solid var(--line);
 }
 
+html.motion-ready [data-motion-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.motion-ready [data-motion-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .intro__lead {
   font-family: var(--serif);
   font-size: clamp(23px, 3.2vw, 27px);
@@ -333,6 +349,7 @@ a:hover {
 
 .work-shot:hover {
   border-color: #cfcdc7;
+  transform: scale(1.005);
 }
 
 .work-shot img {
@@ -432,6 +449,20 @@ a:hover {
 
 .foot a:hover {
   color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .work-shot:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 600px) {

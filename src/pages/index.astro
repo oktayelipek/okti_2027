@@ -22,7 +22,7 @@ import { profile } from '../data/profile';
 
     <main>
       <!-- Intro -->
-      <section class="intro">
+      <section class="intro" data-motion-reveal>
         <p class="intro__lead">
           I build product design systems that connect Figma, code, and AI-assisted workflows.
         </p>
@@ -59,7 +59,7 @@ import { profile } from '../data/profile';
 
         <div class="list">
           {profile.cases.map((c, idx) => (
-            <details class="item" open={Boolean(c.image)}>
+            <details class="item" data-motion-reveal open={Boolean(c.image)}>
               <summary>
                 <span class="item__main">
                   <span class="item__name">{c.company}</span>
@@ -120,7 +120,7 @@ import { profile } from '../data/profile';
 
         <div class="list">
           {profile.holdings.map((h) => (
-            <details class="item">
+            <details class="item" data-motion-reveal>
               <summary>
                 <span class="item__main">
                   <span class="item__name">{h.company}</span>
@@ -150,7 +150,7 @@ import { profile } from '../data/profile';
         </div>
 
         <dl class="rows">
-          <div class="kv">
+          <div class="kv" data-motion-reveal>
             <dt>Publication</dt>
             <dd>
               <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">
@@ -159,11 +159,11 @@ import { profile } from '../data/profile';
               <span>(Medium)</span>
             </dd>
           </div>
-          <div class="kv">
+          <div class="kv" data-motion-reveal>
             <dt>Focus</dt>
             <dd>AI-Ready Design Systems (DESIGN.md &amp; Agent Skills), Fintech &amp; Payments, UX Strategy</dd>
           </div>
-          <div class="kv">
+          <div class="kv" data-motion-reveal>
             <dt>AI Environment</dt>
             <dd>
               <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a> ·{' '}
@@ -171,13 +171,13 @@ import { profile } from '../data/profile';
               <span>(Spec and agent skill for this site)</span>
             </dd>
           </div>
-          <div class="kv">
+          <div class="kv" data-motion-reveal>
             <dt>Education</dt>
             <dd>
               Kocaeli Üniversitesi <span>(Associate Degree, Construction Technology, 2010-2014)</span>
             </dd>
           </div>
-          <div class="kv">
+          <div class="kv" data-motion-reveal>
             <dt>Languages</dt>
             <dd>Turkish, English, Dutch <span>(Elementary)</span></dd>
           </div>
@@ -186,7 +186,7 @@ import { profile } from '../data/profile';
     </main>
 
     <!-- Footer -->
-    <footer class="foot" id="contact">
+    <footer class="foot" id="contact" data-motion-reveal>
       <span>{profile.name} · Amsterdam</span>
       <div class="foot__links">
         <button type="button" class="foot__btn" data-copy-email={profile.email}>{profile.email}</button>
@@ -210,7 +210,25 @@ import { profile } from '../data/profile';
     <span data-toast-text>Copied oktayelipek@gmail.com</span>
   </div>
 
-  <script is:inline>
+  <script>
+    import { animate } from 'motion/mini';
+    import { inView } from 'motion';
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion-ready');
+      inView(
+        '[data-motion-reveal]',
+        (element) => {
+          animate(
+            element,
+            { opacity: [0, 1], transform: ['translateY(12px)', 'translateY(0px)'] },
+            { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
+          );
+        },
+        { amount: 0.08 },
+      );
+    }
+
     (function () {
       var toast = document.querySelector('[data-toast]');
       var toastText = document.querySelector('[data-toast-text]');
