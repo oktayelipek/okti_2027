@@ -308,6 +308,14 @@ a:hover {
   color: var(--faint);
 }
 
+.item__resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+
 .work-shot {
   all: unset;
   display: block;

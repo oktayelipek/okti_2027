@@ -18,6 +18,7 @@ export interface CaseFile {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  resources?: Array<{ label: string; href: string }>;
   brief: {
     role: string;
     challenge: string;
@@ -40,6 +41,33 @@ export const profile = {
   mediumUrl: 'https://medium.com/@oktayelipek',
 
   cases: [
+    {
+      id: 'btcturk-origon-ai-system',
+      company: 'BtcTurk · Origon (via Okti)',
+      years: '2023-2026',
+      title: 'An AI-readable design system for crypto, stocks, and global products',
+      image: '/work/origon.png',
+      imageAlt:
+        'Live Origon UI component examples including buttons, charts, gauges, icons, and controls',
+      imageWidth: 832,
+      imageHeight: 651,
+      resources: [
+        { label: 'Explore Origon UI', href: 'https://origon.vercel.app/' },
+        { label: 'Read the AI agent skills', href: 'https://origon.vercel.app/skills' },
+      ],
+      brief: {
+        role: 'Product Designer, BtcTurk design system (via Okti, Amsterdam)',
+        challenge:
+          'BtcTurk’s system had to support Kripto, Hisse, and Global products in both dark and light themes. To bring AI into design and implementation workflows, the system’s rules also needed to be usable beyond Figma.',
+        approach: [
+          'Documented foundations and component behavior in Origon UI, with six brand and theme modes and a browsable catalog of components and product modules.',
+          'Created focused AI agent skills for using the design system, building Figma designs, and keeping documentation in sync.',
+          'Made Figma the canonical design source and instructed agents to follow checked pages, reuse existing patterns, and record gaps instead of inventing variants.',
+        ],
+        outcome:
+          'Delivered a browsable design system and scoped agent instructions, giving designers, engineers, and AI tools a shared reference for applying BtcTurk’s design rules.',
+      },
+    },
     {
       id: 'tinyman-dex-system',
       company: 'Tinyman (Hipo)',
@@ -102,24 +130,6 @@ export const profile = {
         ],
         outcome:
           'Shared design system foundations supporting payment experiences on more than 40,000 e-commerce websites.',
-      },
-    },
-    {
-      id: 'btcturk-flowla-ai-systems',
-      company: 'BtcTurk & Flowla (via Okti)',
-      years: '2023-2026',
-      title: 'AI-ready design systems, DESIGN.md specs and AI adaptation',
-      brief: {
-        role: 'Product Designer, Clients: BtcTurk and Flowla (via Okti, Amsterdam)',
-        challenge:
-          'When teams start using AI tools to generate screens, static Figma libraries are not enough. Without written rules that AI can read, generated interfaces drift off-brand and create extra cleanup work.',
-        approach: [
-          'Worked with BtcTurk and Flowla to build shared design systems paired with DESIGN.md specifications and agent skill files.',
-          'Standardized Figma file structures and plugin workflows so designers and AI coding tools follow the same component, token, and spacing rules.',
-          'Used AI for concept exploration, research synthesis, and live prototyping so product teams could adopt AI in day-to-day shipping.',
-        ],
-        outcome:
-          'Set up practical AI-ready design environments for BtcTurk and Flowla, cutting rework and helping both teams adapt their workflows to AI.',
       },
     },
     {
