@@ -20,9 +20,11 @@ Use this skill whenever adding pages, case studies, or components to `okti.desig
 - **Progressive disclosure:** Use native `<details>` for expandable work and experience items and native `<dialog>` for image lightbox previews.
 - **Clipboard interactions:** Clicking an email address copies it directly with the bottom `.toast` confirmation rather than rendering separate "Copy" buttons.
 - **Performance:** Provide explicit `width` and `height` on work screenshots (`public/work/`) to prevent layout shift (`CLS = 0`).
+- **Motion:** Keep reveals and hover feedback subtle, do not hydrate React for page-wide effects, honor `prefers-reduced-motion`, and leave content visible when JavaScript is unavailable.
 
 ## Adding a New Work Case Study
 
 1. Save a clean screenshot under `public/work/<slug>.png`.
 2. Add an entry to `profile.cases` in `src/data/profile.ts` with `image`, `imageAlt`, `imageWidth`, `imageHeight`, and a concise `brief` (`role`, `challenge`, `approach`, `outcome`).
-3. Run `npm run build` and verify zero TypeScript or Astro errors.
+3. Keep the case content visible when JavaScript is unavailable and disable movement for reduced-motion preferences.
+4. Run `npm run build` and verify zero TypeScript or Astro errors.
