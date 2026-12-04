@@ -24,7 +24,7 @@ import { profile } from '../data/profile';
       <!-- Intro -->
       <section class="intro">
         <p class="intro__lead">
-          I design clear product interfaces and build AI-ready design systems that help teams ship consistently.
+          I build product design systems that connect Figma, code, and AI-assisted workflows.
         </p>
 
         <p>
@@ -32,7 +32,7 @@ import { profile } from '../data/profile';
         </p>
 
         <p>
-          Most recently through <strong>Okti</strong>, I worked with <strong>BtcTurk</strong> and <strong>Flowla</strong> on AI adaptation. Alongside Figma libraries and tokens, I write <strong>DESIGN.md</strong> specs and agent skill files so product teams can generate consistent, on-brand interfaces with AI. Currently open to Senior Product Designer roles in Amsterdam.
+          At <strong>BtcTurk</strong>, I built <strong>Origon</strong>: a design system documented for product teams and AI agents, with Figma-grounded guidelines and reusable skills. At <strong>Flowla</strong>, I worked on AI adaptation. Across both, I pair design libraries and tokens with machine-readable specifications so AI-assisted work can follow the same product rules. Currently open to Senior Product Designer roles in Amsterdam.
         </p>
 
         <div class="links">
@@ -96,6 +96,15 @@ import { profile } from '../data/profile';
                 <p class="item__note">
                   Outcome: {c.brief.outcome}
                 </p>
+                {c.resources && (
+                  <div class="item__resources" aria-label={`${c.company} resources`}>
+                    {c.resources.map((resource) => (
+                      <a href={resource.href} target="_blank" rel="noopener noreferrer">
+                        {resource.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </details>
           ))}
