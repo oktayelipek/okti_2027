@@ -38,6 +38,7 @@ export const profile = {
   phoneHref: '+310619367190',
   websiteUrl: 'https://okti.design',
   linkedinUrl: 'https://www.linkedin.com/in/oktayelipek/',
+  githubUrl: 'https://github.com/oktayelipek',
   mediumUrl: 'https://medium.com/@oktayelipek',
 
   cases: [
@@ -142,8 +143,8 @@ export const profile = {
         challenge:
           'Crypto wallets and consumer apps often overwhelm new users when visual structure and brand language are inconsistent.',
         approach: [
-          'Contributed to Pera Wallet (Algorand mobile wallet) with cleaner mobile flows and updated visual direction.',
-          'Designed interfaces for Originals Only aligned with client brand identity.',
+          'Worked on Pera Wallet (Algorand mobile wallet) with cleaner mobile flows and updated visual direction.',
+          'Designed interfaces for Originals Only based on client brand identity.',
           'Worked directly with distributed engineers across Spain and remote teams.',
         ],
         outcome:
@@ -200,9 +201,9 @@ export const profile = {
         'Worked with BtcTurk and Flowla on AI adaptation by pairing shared Figma design systems with DESIGN.md specs and agent skill files so teams can generate consistent interfaces with AI.',
       highlights: [
         'Built AI-ready design systems for BtcTurk and Flowla, including DESIGN.md specs and agent skill files for AI-assisted UI work.',
-        'Standardized Figma file structures and plugin workflows to simplify onboarding and keep designers and AI tools aligned.',
-        'Partnered with product teams to turn user research findings into shipped UI improvements, reducing rework.',
-        'Used AI for concept exploration, research synthesis, and prototyping, taking selected ideas from concept to live product.',
+        'Set up shared Figma file structures and plugin workflows to make onboarding easier for designers and AI tools.',
+        'Worked with product teams to turn user research findings into shipped UI updates.',
+        'Used AI for concept exploration, research notes, and code prototypes.',
       ],
     },
     {
@@ -217,7 +218,7 @@ export const profile = {
       highlights: [
         'Designed UI components and transaction flows for Tinyman (Algorand DEX), including swaps, liquidity controls, and status feedback.',
         'Designed mobile trading, portfolio, and bullion purchase flows for Meld Gold.',
-        'Contributed to Pera Wallet and Originals Only, keeping product design aligned with brand identity and engineering.',
+        'Worked on Pera Wallet and Originals Only alongside brand guidelines and engineering.',
       ],
     },
     {

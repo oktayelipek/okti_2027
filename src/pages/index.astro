@@ -45,6 +45,7 @@ import { profile } from '../data/profile';
             {profile.email}
           </button>
           <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">Medium</a>
           <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a>
         </div>
@@ -191,6 +192,7 @@ import { profile } from '../data/profile';
       <div class="foot__links">
         <button type="button" class="foot__btn" data-copy-email={profile.email}>{profile.email}</button>
         <a href={`tel:${profile.phoneHref}`}>{profile.phone}</a>
+        <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </footer>
