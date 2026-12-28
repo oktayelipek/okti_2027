@@ -1,30 +1,38 @@
 ---
 name: okti-design-system
-description: Design and author UI changes for okti.design using Oktay Elipek's restrained editorial design system, tokens, and anti-slop rules.
+description: Design, UI, and human-writing standards for okti.design. Covers visual tokens, layout, no-slop-ui restraint, and Wikipedia Signs of AI writing rules.
 ---
 
 # okti-design-system
 
-Use this skill whenever adding pages, case studies, or components to `okti.design`.
+Use this skill whenever editing pages, case studies, copy, or components in `okti.design`.
 
 ## Source of Truth
 
-1. Read `public/DESIGN.md` for color tokens, typography scale, spacing rhythm, and anti-patterns.
-2. Keep all content data inside `src/data/profile.ts`. Never hardcode career entries or links in templates.
-3. Preserve zero-bloat static rendering (`src/pages/index.astro`, `src/styles/global.css`).
+1. Read `public/DESIGN.md` for color tokens, typography, and spacing.
+2. Keep shared profile and work metadata in `src/data/profile.ts`.
+3. Keep the site static (`Astro 5`), fast, and free of unnecessary client JS.
 
-## Authoring Rules
+## UI and Layout Rules (no-slop-ui)
 
-- **Layout:** Single centered reading column (`max-width: 660px`), separated by `1px solid var(--line)`.
-- **Color discipline:** Warm paper (`#FAFAF9`) and charcoal ink (`#171717`). Do not add accent gradients, shadows, or badge pills; let real product screenshots provide color.
-- **Progressive disclosure:** Use native `<details>` for expandable work and experience items and native `<dialog>` for image lightbox previews.
-- **Clipboard interactions:** Clicking an email address copies it directly with the bottom `.toast` confirmation rather than rendering separate "Copy" buttons.
-- **Performance:** Provide explicit `width` and `height` on work screenshots (`public/work/`) to prevent layout shift (`CLS = 0`).
-- **Motion:** Keep reveals and hover feedback subtle, do not hydrate React for page-wide effects, honor `prefers-reduced-motion`, and leave content visible when JavaScript is unavailable.
+- Unified `920px` page container across the homepage and all case study pages, using `SiteHeader.astro` so navigation never shifts between routes.
+- Monochrome palette: warm paper (`#FAFAF9`) and charcoal ink (`#171717`). Do not add accent gradients, glassmorphism, glow effects, or decorative pills.
+- Keep hover feedback restrained: subtle `1px` border darkening and at most `0 2px 8px rgba(23, 23, 23, 0.08)` shadow. Avoid card scale or bounce transforms on hover.
+- Let real product screenshots carry the page. Always provide explicit `width`, `height`, and descriptive `alt` text (`CLS = 0`).
+- Honor `prefers-reduced-motion` and keep all content readable without JavaScript.
 
-## Adding a New Work Case Study
+## Writing Standard (Wikipedia: Signs of AI writing)
 
-1. Save a clean screenshot under `public/work/<slug>.png`.
-2. Add an entry to `profile.cases` in `src/data/profile.ts` with `image`, `imageAlt`, `imageWidth`, `imageHeight`, and a concise `brief` (`role`, `challenge`, `approach`, `outcome`).
-3. Keep the case content visible when JavaScript is unavailable and disable movement for reduced-motion preferences.
-4. Run `npm run build` and verify zero TypeScript or Astro errors.
+- Write in plain, direct, honest English. Prefer short sentences.
+- Never use em dashes or en dashes.
+- Avoid automatic rule-of-three lists ("A, B, and C").
+- Do not use inline-header bold bullets ("- **Label:** explanation"). Write plain sentences or plain bullets.
+- Avoid superficial "-ing" tails (", ensuring...", ", highlighting...", ", combining...").
+- Avoid negative parallelisms ("It is not X, it is Y") and textbook filler.
+- Never use AI buzzwords: seamless, robust, leverage, elevate, foster, holistic, pivotal, crucial, underscore, enhance, delve, landscape, testament, meaningful, compelling, align, resonate.
+
+## Adding a Case Study
+
+1. Save full-resolution screenshots under `public/work/<slug>/`.
+2. Add the project entry in `src/data/profile.ts` and create `src/pages/work/<slug>.astro` using `SiteHeader`, breadcrumb (`Work / Project`), 2-column `.case-section` grid, and `.case-pager`.
+3. Run `npm run build` and verify zero errors.

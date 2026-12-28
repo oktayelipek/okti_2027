@@ -45,7 +45,7 @@ export const profile = {
       id: 'flowla-ai-revenue',
       company: 'Flowla (via Okti)',
       years: '2024-2026',
-      title: 'AI-native B2B revenue platform, REX assistant, and workflow automation',
+      title: 'B2B revenue platform, Deal Pulse, and REX AI assistant',
       caseUrl: '/work/flowla',
       image: '/work/flowla/104.png',
       imageAlt:
@@ -158,7 +158,7 @@ export const profile = {
           'Designed the discovery homepage, creator store shelves, and wallet connection flows.',
         ],
         outcome:
-          'Approachable storefront combining editorial typography with clear Web3 discovery.',
+          'Storefront built for Algorand creators and collectors with clear auction discovery.',
       },
     },
     {
