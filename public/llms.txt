@@ -1,27 +1,31 @@
 # Oktay Elipek (okti.design)
 
-Senior Product Designer based in Amsterdam, Netherlands, with 14+ years of experience across fintech, payments, e-commerce, and mobile products.
+Senior Product Designer based in Amsterdam, Netherlands, with 14+ years of experience in fintech, B2B SaaS, e-commerce, and mobile products.
 
 ## Focus Areas
 
-- AI-ready design systems: Figma libraries, variables, tokens, DESIGN.md specifications, and agent SKILL.md files that help product teams generate consistent UI with AI.
-- Fintech and payments UX: Checkout flows, consumer wallets, crypto trading, and decentralized exchanges.
-- UX research and conversion optimization: Usability testing, behavioral analysis, prototyping, and design to code handoff.
+- AI-ready design systems: Figma libraries, variables, tokens, Figma Code Connect, DESIGN.md specifications, and scoped AI agent SKILL.md files.
+- Complex B2B and fintech workflows: Deal intelligence dashboards, multi-role web platforms, checkout flows, consumer wallets, and decentralized exchanges.
+- Design to code: Prototyping and shipping working interfaces with Claude Code, Astro, React, and Git.
 
 ## Selected Clients & Experience
 
-- Okti (Dec 2023 - Nov 2026, Amsterdam): Product Designer. Built Origon (origon.vercel.app, 37 components, 19 modules, 6 brand/theme modes, Figma Code Connect, and 3 AI agent skills) for BtcTurk, and worked with Flowla on AI-ready design systems.
+- Okti (Dec 2023 - Nov 2026, Amsterdam): Product Designer. Built Origon (origon.vercel.app, 37 components, 19 modules, 6 brand/theme modes, Figma Code Connect, and 3 AI agent skills) for BtcTurk. Sole product designer for Flowla, building design foundations from an engineering-first starting point, reworking Deal Pulse analytics, and shipping REX AI and AutoPilot workflows in weekly sprints.
 - SupaBack (2026, Open Source): Self-hosted automated backup tool for Supabase free-tier users built in Go, React, SQLite, and Docker (github.com/oktayelipek/supaback).
-- Hipo (Dec 2020 - May 2023, Spain / Remote): Product Designer. Tinyman (Algorand DEX design system and swap flows), Meld Gold (mobile trading app for tokenized gold, silver, and crypto), Pera Wallet, Originals Only.
-- iyzico (Aug 2019 - Oct 2020, Istanbul): Product Designer. Shared payment design system, Checkout Form (40,000+ e-commerce websites), Pay with iyzico, iyzico Wallet for unbanked and underbanked users.
+- Hipo (Dec 2020 - May 2023, Spain / Remote): Product Designer. Tinyman (shared Figma library for a 5-person design team), Meld Gold (6-role B2B web platform and native iOS trading app), Pera Wallet, Originals Only.
+- iyzico (Aug 2019 - Oct 2020, Istanbul): Product Designer. Shared payment design system, Checkout Form (40,000+ e-commerce sites), Pay with iyzico, iyzico Wallet.
 - WeekCal B.V. (Nov 2018 - Apr 2019, Amsterdam): UI & UX Designer. Native macOS and iOS calendar apps, Apple App Store Featured App and Editor's Pick.
-- n11.com (Nov 2015 - Sep 2018, Istanbul): UI & UX Designer. Redesigned Market11 buying flows. Conversion rate went up by 20%.
+- n11.com (Nov 2015 - Sep 2018, Istanbul): UI & UX Designer. Redesigned Market11 buying flows; checkout conversion went up by 20%.
 - Userspots (Jan 2015 - Nov 2015), InnovationBox (Apr 2013 - Jan 2015), egnity (Jan 2012 - Mar 2013).
 
-## Machine-Readable Files
+## Case Studies & Machine-Readable Files
 
 - Portfolio: https://okti.design/
-- Origon Case Study: https://okti.design/work/origon
+- Flowla Case Study: https://okti.design/work/flowla
+- BtcTurk Origon UI Case Study: https://okti.design/work/origon
+- Tinyman Case Study: https://okti.design/work/tinyman
+- Meld Gold Case Study: https://okti.design/work/meld-gold
+- Originals Only Case Study: https://okti.design/work/originals-only
 - Design Specification: https://okti.design/DESIGN.md
 - Agent Skill: https://okti.design/SKILL.md
 - Sitemap: https://okti.design/sitemap.xml
