@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
 import { profile } from '../../data/profile';
 
 const platformScreens = [
@@ -43,7 +44,13 @@ const platformScreens = [
   description="Sole product designer for Flowla: building design infrastructure from scratch, simplifying dense Deal Pulse analytics, and shipping REX AI and AutoPilot workflows in weekly sprints."
 >
   <div class="page">
-    <a href="/" class="back-link">← Back to okti.design</a>
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>Flowla</span>
+    </nav>
 
     <header class="case-header">
       <div class="case-kicker">Flowla · via Okti · 2024 - 2026</div>
@@ -266,13 +273,16 @@ const platformScreens = [
       </section>
     </main>
 
-    <footer class="foot">
-      <a href="/work/origon">Next: BtcTurk Origon →</a>
-      <div class="foot__links">
-        <a href="/">All work</a>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </div>
-    </footer>
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/originals-only">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">Originals Only</span>
+      </a>
+      <a href="/work/origon" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">BtcTurk · Origon</span>
+      </a>
+    </nav>
   </div>
 
   <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">

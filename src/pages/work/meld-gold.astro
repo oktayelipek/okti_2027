@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
 import { profile } from '../../data/profile';
 
 const roles = [
@@ -125,7 +126,13 @@ const buyFlow = [
   description="Turning an open brief with only branding into a 6-role web platform and native iOS app for tokenized gold, silver, and crypto."
 >
   <div class="page">
-    <a href="/" class="back-link">← Back to okti.design</a>
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>Meld Gold</span>
+    </nav>
 
     <header class="case-header">
       <div class="case-kicker">Meld Gold · via Hipo · 2021 - 2023</div>
@@ -285,13 +292,16 @@ const buyFlow = [
       </section>
     </main>
 
-    <footer class="foot">
-      <a href="/work/originals-only">Next: Originals Only →</a>
-      <div class="foot__links">
-        <a href="/">All work</a>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </div>
-    </footer>
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/tinyman">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">Tinyman</span>
+      </a>
+      <a href="/work/originals-only" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">Originals Only</span>
+      </a>
+    </nav>
   </div>
 
   <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">

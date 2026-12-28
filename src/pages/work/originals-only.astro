@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
 import { profile } from '../../data/profile';
 ---
 
@@ -8,7 +9,13 @@ import { profile } from '../../data/profile';
   description="NFT marketplace for the Algorand ecosystem designed at Hipo: discovery, scheduled drops, and collection filtering."
 >
   <div class="page">
-    <a href="/" class="back-link">← Back to okti.design</a>
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>Originals Only</span>
+    </nav>
 
     <header class="case-header">
       <div class="case-kicker">Originals Only · via Hipo · 2021 - 2023</div>
@@ -113,13 +120,16 @@ import { profile } from '../../data/profile';
       </section>
     </main>
 
-    <footer class="foot">
-      <a href="/work/flowla">Next: Flowla →</a>
-      <div class="foot__links">
-        <a href="/">All work</a>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </div>
-    </footer>
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/meld-gold">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">Meld Gold</span>
+      </a>
+      <a href="/work/flowla" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">Flowla</span>
+      </a>
+    </nav>
   </div>
 
   <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">

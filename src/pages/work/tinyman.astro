@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
 import { profile } from '../../data/profile';
 ---
 
@@ -8,7 +9,13 @@ import { profile } from '../../data/profile';
   description="Building the Tinyman Design Library at Hipo so a 5-person design team could produce consistent outputs across the Algorand DEX."
 >
   <div class="page">
-    <a href="/" class="back-link">← Back to okti.design</a>
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>Tinyman</span>
+    </nav>
 
     <header class="case-header">
       <div class="case-kicker">Tinyman · via Hipo · 2021 - 2023</div>
@@ -47,19 +54,19 @@ import { profile } from '../../data/profile';
           <button
             type="button"
             class="work-shot"
-            data-lightbox="/work/tinyman.png"
-            data-lightbox-alt="Tinyman Figma component library showing Opt-in ALGO states, swap buttons, toggles, liquidity slider, and button matrix"
+            data-lightbox="/work/tinyman/tinyman.png"
+            data-lightbox-alt="Tinyman Figma component library sheet showing Opt-in ALGO states, swap buttons, toggles, liquidity sliders, Pera verification badges, selectboxes, banners, and button matrix"
           >
             <img
-              src="/work/tinyman.png"
-              alt="Tinyman Figma component library showing Opt-in ALGO states, swap buttons, toggles, liquidity slider, and button matrix"
-              width="1024"
-              height="517"
+              src="/work/tinyman/tinyman.png"
+              alt="Tinyman Figma component library sheet showing Opt-in ALGO states, swap buttons, toggles, liquidity sliders, Pera verification badges, selectboxes, banners, and button matrix"
+              width="2560"
+              height="3686"
               loading="eager"
               decoding="async"
             />
           </button>
-          <figcaption>Tinyman Figma component library: transaction status cards, swap controls, liquidity removal slider, and button variants.</figcaption>
+          <figcaption>Full Tinyman Figma component sheet: transaction state cards, liquidity sliders, Pera trust badges, selectboxes, wallet signing tooltips, contract notices, and color button variants.</figcaption>
         </figure>
       </section>
 
@@ -67,8 +74,8 @@ import { profile } from '../../data/profile';
         <h2>What I built</h2>
         <ul>
           <li><strong>Library architecture:</strong> Structured the Figma component library so any designer on the 5-person team could jump in and find the right pattern fast.</li>
-          <li><strong>Variants and reusable components:</strong> Built systematic button matrices, toggles, swap actions, and liquidity sliders with preset percentages (25%, 50%, 75%, Max).</li>
-          <li><strong>Transaction state patterns:</strong> Standardized pending, completed (with transaction hash and AlgoExplorer link), and failed cards for ALGO opt-ins and swaps.</li>
+          <li><strong>Variants and reusable components:</strong> Built systematic button matrices, toggles, selectboxes, checkboxes, swap actions, and liquidity sliders with preset percentages (25%, 50%, 75%, Max).</li>
+          <li><strong>DeFi trust and transaction patterns:</strong> Standardized pending, completed (with transaction hash and AlgoExplorer link), failed, and wallet-signing states alongside Pera asset verification badges (Trusted, Verified, Suspicious, Clawback) and contract notices.</li>
         </ul>
       </section>
 
@@ -80,13 +87,16 @@ import { profile } from '../../data/profile';
       </section>
     </main>
 
-    <footer class="foot">
-      <a href="/work/meld-gold">Next: Meld Gold →</a>
-      <div class="foot__links">
-        <a href="/">All work</a>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </div>
-    </footer>
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/origon">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">BtcTurk · Origon</span>
+      </a>
+      <a href="/work/meld-gold" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">Meld Gold</span>
+      </a>
+    </nav>
   </div>
 
   <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
