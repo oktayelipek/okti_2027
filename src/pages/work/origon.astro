@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/profile';
+---
+
+<Layout
+  title="Origon UI Case Study | Oktay Elipek"
+  description="How I built Origon UI for BtcTurk: 37 components, 19 modules, 6 brand and theme modes, AI agent skills, and Figma Code Connect."
+>
+  <div class="page">
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>BtcTurk · Origon</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-kicker">BtcTurk · via Okti · 2023 - 2026</div>
+      <h1 class="case-title">Origon UI: A design system built for both product teams and AI coding agents</h1>
+      <p class="case-summary">
+        BtcTurk needed one design system across Kripto, Hisse, and Global products in light and dark modes. I documented 37 components and 19 modules, wrote scoped AI agent skills, and set up Figma Code Connect so designers and developers can prototype and ship from the same rules.
+      </p>
+
+      <div class="case-actions">
+        <a
+          href="https://origon.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Explore Origon UI ↗
+        </a>
+        <a
+          href="https://origon.vercel.app/skills"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          AI Agent Skills ↗
+        </a>
+      </div>
+
+      <dl class="case-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>Product Designer (Design Systems &amp; AI)</dd>
+        </div>
+        <div>
+          <dt>Scope</dt>
+          <dd>37 components · 19 modules · 6 modes</dd>
+        </div>
+        <div>
+          <dt>Live Links</dt>
+          <dd>
+            <a href="https://origon.vercel.app/" target="_blank" rel="noopener noreferrer">origon.vercel.app</a> ·{' '}
+            <a href="https://origon.vercel.app/skills" target="_blank" rel="noopener noreferrer">skills</a>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section class="case-section">
+        <h2>The problem</h2>
+        <p>
+          BtcTurk runs three distinct product lines (Kripto, Hisse, and Global), each in light and dark mode. Keeping six brand and theme combinations consistent across Figma and production code was already hard for human teams.
+        </p>
+        <p>
+          Once designers and developers started using AI coding tools to explore ideas and build prototypes, a Figma library alone was no longer enough. Without clear machine-readable rules, coding agents guessed spacing, broke token structure, and invented components that did not exist in the system.
+        </p>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/origon-overview.png"
+            data-lightbox-alt="Origon UI documentation homepage showing 37 components, 19 modules, and 6 runtime modes"
+          >
+            <img
+              src="/work/origon-overview.png"
+              alt="Origon UI documentation homepage showing 37 components, 19 modules, and 6 runtime modes"
+              width="1280"
+              height="800"
+              loading="eager"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Origon UI documentation site with runtime switching across Kripto, Hisse, and Global in light and dark themes.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>Building the system and live catalog</h2>
+        <p>
+          I structured the foundations (colors, typography, spacing, radius, and theming) together with 37 components and 19 product modules in Origon UI. Every component page shows real interactive examples that recolor at runtime when you switch brand or theme mode.
+        </p>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/origon.png"
+            data-lightbox-alt="Live Origon UI components including buttons, chips, gauge, graph, icons, and toggle"
+          >
+            <img
+              src="/work/origon.png"
+              alt="Live Origon UI components including buttons, chips, gauge, graph, icons, and toggle"
+              width="832"
+              height="651"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Live interactive component grid inside Origon UI.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>Writing rules AI coding agents can act on</h2>
+        <p>
+          To stop AI tools from inventing off-brand UI, I wrote structured DESIGN.md guidelines and packaged three focused agent skills under the repository so Cursor, Claude Code, and OpenCode only load the rules needed for the task in front of them:
+        </p>
+        <ul>
+          <li><strong>origon-ui-system:</strong> Explains token architecture, component selection, and when to reuse existing patterns.</li>
+          <li><strong>origon-ui-figma-builder:</strong> Guides agents when creating or updating designs grounded in checked Figma pages.</li>
+          <li><strong>origon-ui-docs-sync:</strong> Keeps documentation pages in sync with checked Figma component pages and logs missing patterns instead of making up new variants.</li>
+        </ul>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/origon-skills.png"
+            data-lightbox-alt="Origon UI AI agent skills page listing origon-ui-system, origon-ui-figma-builder, and origon-ui-docs-sync"
+          >
+            <img
+              src="/work/origon-skills.png"
+              alt="Origon UI AI agent skills page listing origon-ui-system, origon-ui-figma-builder, and origon-ui-docs-sync"
+              width="1280"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Downloadable SKILL.md packages and installation guides for Cursor, Claude Code, and OpenCode.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>Connecting Figma and code</h2>
+        <p>
+          Documentation alone still drifts if Figma and the repository live in separate worlds. Working directly with both the design and development teams, I set up Figma Code Connect so components in the Figma library map directly to the production codebase.
+        </p>
+        <p>
+          This changed how ideas get tested. Instead of waiting on handoffs or cleaning up inconsistent AI mockups, designers and developers can build clickable prototypes and test concepts on their own while staying inside the real design system.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://origon.vercel.app/" target="_blank" rel="noopener noreferrer">Origon UI live documentation (origon.vercel.app)</a></li>
+          <li><a href="https://origon.vercel.app/skills" target="_blank" rel="noopener noreferrer">AI agent skills and installation guides (origon.vercel.app/skills)</a></li>
+          <li><a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">How I apply the same pattern on this site (okti.design/DESIGN.md)</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/flowla">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">Flowla</span>
+      </a>
+      <a href="/work/tinyman" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">Tinyman</span>
+      </a>
+    </nav>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
+    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
+      ×
+    </button>
+    <img src="" alt="" data-lightbox-img />
+  </dialog>
+
+  <script>
+    (function () {
+      var lb = document.querySelector('[data-lightbox-dialog]');
+      var lbImg = document.querySelector('[data-lightbox-img]');
+      if (lb && lbImg) {
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            lbImg.src = btn.dataset.lightbox;
+            lbImg.alt = btn.dataset.lightboxAlt || '';
+            lb.showModal();
+          });
+        });
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) lb.close();
+        });
+      }
+    })();
+  </script>
+</Layout>

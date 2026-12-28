@@ -1,0 +1,365 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/profile';
+
+const roles = [
+  {
+    id: 'admin',
+    label: 'Meld Admin',
+    src: '/work/MeldGold/admin.png',
+    width: 2880,
+    height: 5584,
+    note: 'Full network overview: live gold and silver prices, balance sheet, asset totals, refining batches, and pending approvals.',
+  },
+  {
+    id: 'dealer',
+    label: 'Dealer',
+    src: '/work/MeldGold/Dealer.png',
+    width: 2880,
+    height: 2972,
+    note: 'Dealer view focused on live market prices, dealer balances, and active customer orders.',
+  },
+  {
+    id: 'trade',
+    label: 'Trade',
+    src: '/work/MeldGold/Trade.png',
+    width: 2880,
+    height: 2952,
+    note: 'Trading desk view centered on live price feeds, asset allocation, and active trade orders.',
+  },
+  {
+    id: 'refinery',
+    label: 'Refinery',
+    src: '/work/MeldGold/Refinery.png',
+    width: 2880,
+    height: 3474,
+    note: 'Refinery dashboard combining live prices, balances, refining status, and incoming requests.',
+  },
+  {
+    id: 'vault',
+    label: 'Vault',
+    src: '/work/MeldGold/Vault.png',
+    width: 2880,
+    height: 2952,
+    note: 'Vault operator view tracking stored bullion balances, asset movements, and active orders.',
+  },
+  {
+    id: 'refining',
+    label: 'Refining',
+    src: '/work/MeldGold/Refining.png',
+    width: 2880,
+    height: 2952,
+    note: 'Refining operations view moving active refining batches and approvals to the top, above live prices.',
+  },
+];
+
+const buyFlow = [
+  {
+    step: '01',
+    title: 'Select asset',
+    src: '/work/MeldGold/mobile/buy/Buy Crypto - List.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '02',
+    title: 'Enter amount',
+    src: '/work/MeldGold/mobile/buy/Buy - Default.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '03',
+    title: 'Payment method',
+    src: '/work/MeldGold/mobile/buy/Payment Methods - Add New Credit Card - Default-2.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '04',
+    title: 'Card form (empty)',
+    src: '/work/MeldGold/mobile/buy/Payment Methods - Add New Credit Card - Default.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '05',
+    title: 'Field focus state',
+    src: '/work/MeldGold/mobile/buy/Payment Methods - Add New Credit Card - Default-1.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '06',
+    title: 'Card validated',
+    src: '/work/MeldGold/mobile/buy/Payment Methods - Add New Credit Card - Filled.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '07',
+    title: 'Ready to continue',
+    src: '/work/MeldGold/mobile/buy/Buy - Activated.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '08',
+    title: 'Order summary',
+    src: '/work/MeldGold/mobile/buy/Summary.png',
+    width: 750,
+    height: 1624,
+  },
+  {
+    step: '09',
+    title: 'Success receipt',
+    src: '/work/MeldGold/mobile/buy/Success.png',
+    width: 750,
+    height: 2356,
+  },
+];
+---
+
+<Layout
+  title="Meld Gold Case Study | Oktay Elipek"
+  description="Turning an open brief with only branding into a 6-role web platform and native iOS app for tokenized gold, silver, and crypto."
+>
+  <div class="page">
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>Meld Gold</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-kicker">Meld Gold · via Hipo · 2021 - 2023</div>
+      <h1 class="case-title">Meld Gold: From brand guidelines to a 6-role web platform and iOS app</h1>
+      <p class="case-summary">
+        Meld Gold was my first project after joining Hipo. When I started, the client only had branding and a rough idea of what the product should cover. I worked through the information architecture with concrete design proposals until we had a clear, shared structure for both the B2B web platform and the retail iOS app.
+      </p>
+
+      <dl class="case-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>Product Designer (Web &amp; iOS)</dd>
+        </div>
+        <div>
+          <dt>Starting Point</dt>
+          <dd>Branding only · Open IA</dd>
+        </div>
+        <div>
+          <dt>Delivered</dt>
+          <dd>6-Role Web App · Native iOS App</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section class="case-section">
+        <h2>Working through ambiguity</h2>
+        <p>
+          At kickoff, the biggest challenge was not visual styling. The brand already existed, but the information architecture and client expectations were still open. Meld Gold connects physical precious metals (gold and silver) with digital assets, which meant serving very different users at the same time: industry operators on web and retail investors on mobile.
+        </p>
+        <p>
+          Instead of waiting for a finished specification, I put concrete screen proposals in front of the client early. Showing real layouts and flows made it much easier to surface what each user group actually needed, cut unnecessary screens, and reach agreement on the product structure step by step.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Web platform: One modular dashboard, six operational roles</h2>
+        <p>
+          The bullion supply chain involves six distinct roles: Meld Admin, Dealer, Trade, Refinery, Vault, and Refining. Building six separate interfaces would have slowed down engineering and created inconsistency.
+        </p>
+        <p>
+          I proposed one modular dashboard system made of shared blocks (live prices, balance sheet, asset totals, refining batches, approvals, and active orders). Each role gets the same visual language, while the layout reorders around what matters first for their job. For example, Trade starts with live prices and asset allocation, while Refining moves active batches and approvals to the top above prices. Select a role below to compare the screens:
+        </p>
+
+        <div class="role-switcher" data-role-switcher>
+          <div class="role-tabs" role="tablist" aria-label="Meld Gold web roles">
+            {roles.map((r, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`role-tab ${idx === 0 ? 'is-active' : ''}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-role-btn={r.id}
+                data-src={r.src}
+                data-note={r.note}
+                data-label={r.label}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="role-bar">
+            <p class="role-note" data-role-note>{roles[0].note}</p>
+          </div>
+
+          <button
+            type="button"
+            class="work-shot role-frame"
+            data-lightbox={roles[0].src}
+            data-lightbox-alt={`Meld Gold ${roles[0].label} web dashboard`}
+            data-role-zoom
+          >
+            <img
+              src={roles[0].src}
+              alt={`Meld Gold ${roles[0].label} web dashboard`}
+              width={roles[0].width}
+              height={roles[0].height}
+              loading="eager"
+              decoding="async"
+              data-role-img
+            />
+          </button>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Retail iOS app: Crypto and bullion in one place</h2>
+        <p>
+          On mobile, retail users needed to track Bitcoin alongside tokenized Meld Gold (MCAU) and Meld Silver (MCAG) without getting lost between crypto trading and physical bullion.
+        </p>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/meld-gold.png"
+            data-lightbox-alt="Meld Gold iOS screens showing live Bitcoin market price chart, total portfolio balance with Meld Gold and Meld Silver, and Buy/Sell Crypto and Bullion bottom sheet"
+          >
+            <img
+              src="/work/meld-gold.png"
+              alt="Meld Gold iOS screens showing live Bitcoin market price chart, total portfolio balance with Meld Gold and Meld Silver, and Buy/Sell Crypto and Bullion bottom sheet"
+              width="1024"
+              height="518"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Meld Gold iOS overview: interactive price chart, unified portfolio balance, and Buy/Sell action sheet.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Scrubbable price charts:</strong> Interactive graphs with 1H, 1D, 1W, 1M, and ALL filters for fast one-thumb price checks.</li>
+          <li><strong>Clear portfolio hierarchy:</strong> Total balance, profit change, and direct Buy/Sell buttons sit above individual asset rows.</li>
+          <li><strong>One action sheet for trade types:</strong> Buy Crypto, Sell Crypto, and Buy Bullion live in a single bottom sheet with plain one-line descriptions so users pick the right flow immediately.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Mobile buy flow (end to end)</h2>
+        <p>
+          When real money is involved, small ambiguities cause drop-offs. I broke the purchase flow into short, focused steps and designed every intermediate state: empty, focused, and validated card inputs, live AUD-to-ALGO conversion preview, an explicit fee summary before confirming, and a receipt screen with PDF export. Click any screen to inspect it full size.
+        </p>
+
+        <ol class="flow-grid">
+          {buyFlow.map((item) => (
+            <li class="flow-step">
+              <div class="flow-step__head">
+                <span class="flow-step__num">{item.step}</span>
+                <span class="flow-step__title">{item.title}</span>
+              </div>
+              <button
+                type="button"
+                class="flow-shot"
+                data-lightbox={item.src}
+                data-lightbox-alt={`Meld Gold mobile buy flow step ${item.step}: ${item.title}`}
+              >
+                <img
+                  src={item.src}
+                  alt={`Meld Gold mobile buy flow step ${item.step}: ${item.title}`}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="case-section">
+        <h2>Outcome</h2>
+        <p>
+          We took an open brief that started with only brand guidelines and delivered a coherent 6-role web platform alongside a full native iOS trading app. Both the client and my manager were very happy with where the product landed, and it set a strong foundation for my next client projects at Hipo.
+        </p>
+      </section>
+    </main>
+
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/tinyman">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">Tinyman</span>
+      </a>
+      <a href="/work/originals-only" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">Originals Only</span>
+      </a>
+    </nav>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
+    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
+      ×
+    </button>
+    <img src="" alt="" data-lightbox-img />
+  </dialog>
+
+  <script>
+    (function () {
+      var switcher = document.querySelector('[data-role-switcher]');
+      if (switcher) {
+        var tabs = switcher.querySelectorAll('[data-role-btn]');
+        var img = switcher.querySelector('[data-role-img]');
+        var note = switcher.querySelector('[data-role-note]');
+        var zoomBtn = switcher.querySelector('[data-role-zoom]');
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+
+            var src = tab.dataset.src || '';
+            var label = tab.dataset.label || '';
+            var text = tab.dataset.note || '';
+
+            if (img) {
+              img.src = src;
+              img.alt = 'Meld Gold ' + label + ' web dashboard';
+            }
+            if (note) note.textContent = text;
+            if (zoomBtn) {
+              zoomBtn.dataset.lightbox = src;
+              zoomBtn.dataset.lightboxAlt = 'Meld Gold ' + label + ' web dashboard';
+            }
+          });
+        });
+      }
+
+      var lb = document.querySelector('[data-lightbox-dialog]');
+      var lbImg = document.querySelector('[data-lightbox-img]');
+      if (lb && lbImg) {
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            lbImg.src = btn.dataset.lightbox;
+            lbImg.alt = btn.dataset.lightboxAlt || '';
+            lb.showModal();
+          });
+        });
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) lb.close();
+        });
+      }
+    })();
+  </script>
+</Layout>

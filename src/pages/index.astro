@@ -1,41 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { profile } from '../data/profile';
+
+const featuredCases = profile.cases.filter((c) => Boolean(c.image));
 ---
 
 <Layout>
-  <div class="page">
-    <!-- Minimal Header -->
-    <header class="top" id="top">
-      <div class="identity">
-        <h1>{profile.name}</h1>
-        <p>Senior Product Designer · Amsterdam</p>
-      </div>
-
-      <nav class="nav" aria-label="Navigation">
-        <a href="#work">Work</a>
-        <a href="#holdings">Experience</a>
-        <a href="#writing">Writing</a>
-        <button type="button" class="nav__btn" data-copy-email={profile.email}>Email</button>
-      </nav>
-    </header>
+  <div class="page page--wide">
+    <SiteHeader isHome />
 
     <main>
       <!-- Intro -->
-      <section class="intro" data-motion-reveal>
-        <p class="intro__lead">
-          I build product design systems that connect Figma, code, and AI-assisted workflows.
+      <section class="intro intro--editorial">
+        <p class="intro__lead" data-motion-hero>
+          Product designer building clear interfaces, design systems, and AI-ready workflows.
         </p>
 
-        <p>
-          Senior Product Designer based in Amsterdam with <strong>14+ years</strong> across fintech, e-commerce, and mobile. At <strong>iyzico</strong>, I worked on payment products and a design system used by <strong>40,000+ websites</strong>. At <strong>Hipo</strong>, I designed web3 and fintech products including <strong>Tinyman</strong> and <strong>Meld Gold</strong>.
+        <p class="intro__body" data-motion-hero>
+          14+ years across fintech, e-commerce, and mobile. Recently at <strong>BtcTurk</strong> and <strong>Flowla</strong>; earlier at <strong>Hipo</strong>, <strong>iyzico</strong>, and <strong>WeekCal</strong>.
         </p>
 
-        <p>
-          At <strong>BtcTurk</strong>, I built <strong>Origon</strong>: a design system documented for product teams and AI agents, with Figma-grounded guidelines and reusable skills. At <strong>Flowla</strong>, I worked on AI adaptation. Across both, I pair design libraries and tokens with machine-readable specifications so AI-assisted work can follow the same product rules. Currently open to Senior Product Designer roles in Amsterdam.
+        <p class="intro__status" data-motion-hero>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open to Senior &amp; Lead Product Designer roles · Amsterdam / Remote</span>
         </p>
 
-        <div class="links">
+        <div class="links" data-motion-hero>
           <button
             type="button"
             class="copy-link"
@@ -45,113 +36,182 @@ import { profile } from '../data/profile';
             {profile.email}
           </button>
           <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">Medium</a>
-          <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a>
         </div>
       </section>
 
-      <!-- Selected Work -->
+      <!-- Selected Case Studies -->
       <section class="block" id="work" aria-labelledby="heading-work">
         <div class="block__title">
           <h2 id="heading-work">Selected Work</h2>
-          <span>Click to expand</span>
+          <span>Case studies</span>
         </div>
 
-        <div class="list">
-          {profile.cases.map((c, idx) => (
-            <details class="item" data-motion-reveal open={Boolean(c.image)}>
-              <summary>
-                <span class="item__main">
-                  <span class="item__name">{c.company}</span>
-                  <span class="item__sub">{c.title}</span>
-                </span>
-                <span class="item__meta">{c.years}</span>
-              </summary>
-
-              <div class="item__body">
-                {c.image && (
-                  <button
-                    type="button"
-                    class="work-shot"
-                    data-lightbox={c.image}
-                    data-lightbox-alt={c.imageAlt || c.title}
-                    aria-label={`Zoom ${c.company} preview`}
-                  >
-                    <img
-                      src={c.image}
-                      alt={c.imageAlt || c.title}
-                      width={c.imageWidth}
-                      height={c.imageHeight}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  </button>
-                )}
-                <p>{c.brief.challenge}</p>
-                <ul>
-                  {c.brief.approach.map((step) => (
-                    <li>{step}</li>
-                  ))}
-                </ul>
-                <p class="item__note">
-                  Outcome: {c.brief.outcome}
-                </p>
-                {c.resources && (
-                  <div class="item__resources" aria-label={`${c.company} resources`}>
-                    {c.resources.map((resource) => (
-                      <a href={resource.href} target="_blank" rel="noopener noreferrer">
-                        {resource.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
+        <div class="case-stack">
+          {featuredCases.map((c, idx) => (
+            <a href={c.caseUrl || '#'} class="case-row" data-motion-reveal>
+              <div class="case-row__media">
+                <img
+                  src={c.image}
+                  alt={c.imageAlt || c.title}
+                  width={c.imageWidth}
+                  height={c.imageHeight}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
               </div>
-            </details>
+              <div class="case-row__info">
+                <div class="case-row__head">
+                  <h3 class="case-row__title">{c.company}</h3>
+                  <span class="case-row__years">{c.years}</span>
+                </div>
+                <p class="case-row__sub">{c.title}</p>
+              </div>
+            </a>
           ))}
         </div>
       </section>
 
-      <!-- Experience (#holdings) -->
+      <!-- Experience -->
       <section class="block" id="holdings" aria-labelledby="heading-experience">
         <div class="block__title">
           <h2 id="heading-experience">Experience</h2>
           <span>2012 - 2026</span>
         </div>
 
-        <div class="list">
+        <ul class="exp-rows">
           {profile.holdings.map((h) => (
-            <details class="item" data-motion-reveal>
-              <summary>
-                <span class="item__main">
-                  <span class="item__name">{h.company}</span>
-                  <span class="item__sub">{h.role}</span>
+            <li class="exp-row" data-motion-reveal>
+              <div class="exp-row__head">
+                <span class="exp-row__main">
+                  <strong class="exp-row__company">{h.company}</strong>
+                  <span class="exp-row__role">{h.role}</span>
                 </span>
-                <span class="item__meta">{h.years}</span>
-              </summary>
-
-              <div class="item__body">
-                <p>{h.summary}</p>
-                <ul>
-                  {h.highlights.map((pt) => (
-                    <li>{pt}</li>
-                  ))}
-                </ul>
-                <p class="item__note">{h.location} · {h.outcome}</p>
+                <span class="exp-row__meta">{h.years} · {h.location}</span>
               </div>
-            </details>
+              <p class="exp-row__note">{h.outcome}</p>
+            </li>
           ))}
+        </ul>
+      </section>
+
+      <!-- About, Side Projects & Writing -->
+      <!-- Open Source -->
+      <section class="block" id="open-source" aria-labelledby="heading-open-source">
+        <div class="block__title">
+          <h2 id="heading-open-source">Open Source</h2>
+          <span>Built &amp; shipped</span>
+        </div>
+
+        <div class="oss-grid">
+          <a
+            href="https://github.com/oktayelipek/supaback"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oss-card"
+            data-motion-reveal
+          >
+            <div class="oss-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="34" width="84" height="52" rx="8" fill="#FFFFFF" stroke="#D4D3CF" stroke-width="1.2"/>
+                <rect x="32" y="48" width="40" height="5" rx="2.5" fill="#171717"/>
+                <rect x="32" y="59" width="56" height="4" rx="2" fill="#D4D3CF"/>
+                <rect x="32" y="68" width="46" height="4" rx="2" fill="#E7E5E4"/>
+
+                <path class="oss-flow-line" d="M104 60H138" stroke="#A3A29E" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M134 56L139 60L134 64" stroke="#171717" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <rect x="142" y="30" width="76" height="60" rx="10" fill="#171717"/>
+                <circle cx="180" cy="54" r="10" stroke="#FAFAF9" stroke-width="1.4"/>
+                <path d="M180 49V54L183.5 56" stroke="#FAFAF9" stroke-width="1.4" stroke-linecap="round"/>
+                <rect x="158" y="72" width="44" height="4" rx="2" fill="#6E6D6A"/>
+
+                <path class="oss-flow-line" d="M218 60H252" stroke="#A3A29E" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M248 56L253 60L248 64" stroke="#171717" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <rect x="256" y="34" width="84" height="52" rx="8" fill="#FFFFFF" stroke="#D4D3CF" stroke-width="1.2"/>
+                <circle class="oss-status-dot" cx="272" cy="50" r="4" fill="#16A34A"/>
+                <rect x="282" y="48" width="44" height="4" rx="2" fill="#171717"/>
+                <rect x="268" y="61" width="58" height="4" rx="2" fill="#D4D3CF"/>
+                <rect x="268" y="70" width="40" height="4" rx="2" fill="#E7E5E4"/>
+              </svg>
+            </div>
+            <div class="oss-card__body">
+              <div class="oss-card__head">
+                <h3 class="oss-card__title">SupaBack</h3>
+                <span class="oss-card__meta">MIT · GitHub ↗</span>
+              </div>
+              <p class="oss-card__desc">
+                Self-hosted automated backup tool built for Supabase free-tier users.
+              </p>
+              <div class="oss-card__tags">
+                <span>Go</span>
+                <span>React</span>
+                <span>SQLite</span>
+                <span>Docker</span>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://github.com/oktayelipek/okti_2027"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oss-card"
+            data-motion-reveal
+          >
+            <div class="oss-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="34" y="24" width="90" height="72" rx="8" fill="#FFFFFF" stroke="#D4D3CF" stroke-width="1.2"/>
+                <rect x="46" y="38" width="48" height="5" rx="2.5" fill="#171717"/>
+                <rect x="46" y="50" width="64" height="4" rx="2" fill="#D4D3CF"/>
+                <rect x="46" y="59" width="54" height="4" rx="2" fill="#E7E5E4"/>
+                <rect x="46" y="72" width="38" height="10" rx="5" fill="#F3F2EF"/>
+
+                <g class="oss-spec-center">
+                  <rect x="135" y="24" width="90" height="72" rx="8" fill="#FFFFFF" stroke="#171717" stroke-width="1.3"/>
+                  <rect x="147" y="38" width="44" height="5" rx="2.5" fill="#171717"/>
+                  <rect x="147" y="50" width="64" height="4" rx="2" fill="#A3A29E"/>
+                  <rect x="147" y="59" width="50" height="4" rx="2" fill="#D4D3CF"/>
+                  <rect x="147" y="72" width="46" height="10" rx="5" fill="#171717"/>
+                </g>
+
+                <rect x="236" y="24" width="90" height="72" rx="8" fill="#FFFFFF" stroke="#D4D3CF" stroke-width="1.2"/>
+                <rect x="248" y="38" width="40" height="5" rx="2.5" fill="#171717"/>
+                <rect x="248" y="50" width="62" height="4" rx="2" fill="#D4D3CF"/>
+                <rect x="248" y="59" width="52" height="4" rx="2" fill="#E7E5E4"/>
+                <rect x="248" y="72" width="34" height="10" rx="5" fill="#F3F2EF"/>
+              </svg>
+            </div>
+            <div class="oss-card__body">
+              <div class="oss-card__head">
+                <h3 class="oss-card__title">okti.design</h3>
+                <span class="oss-card__meta">Open Spec · GitHub ↗</span>
+              </div>
+              <p class="oss-card__desc">
+                This portfolio, structured with DESIGN.md, SKILL.md, and llms.txt for humans and AI agents.
+              </p>
+              <div class="oss-card__tags">
+                <span>Astro</span>
+                <span>DESIGN.md</span>
+                <span>SKILL.md</span>
+                <span>llms.txt</span>
+              </div>
+            </div>
+          </a>
         </div>
       </section>
 
-      <!-- Writing & Background -->
+      <!-- Background -->
       <section class="block" id="writing" aria-labelledby="heading-writing">
         <div class="block__title">
-          <h2 id="heading-writing">Writing &amp; Background</h2>
+          <h2 id="heading-writing">Background</h2>
         </div>
 
         <dl class="rows">
           <div class="kv" data-motion-reveal>
-            <dt>Publication</dt>
+            <dt>Writing</dt>
             <dd>
               <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">
                 Kiki &amp; Bouba Effekt on Typography
@@ -160,15 +220,11 @@ import { profile } from '../data/profile';
             </dd>
           </div>
           <div class="kv" data-motion-reveal>
-            <dt>Focus</dt>
-            <dd>AI-Ready Design Systems (DESIGN.md &amp; Agent Skills), Fintech &amp; Payments, UX Strategy</dd>
-          </div>
-          <div class="kv" data-motion-reveal>
-            <dt>AI Environment</dt>
+            <dt>Specs</dt>
             <dd>
               <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a> ·{' '}
-              <a href="/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>{' '}
-              <span>(Spec and agent skill for this site)</span>
+              <a href="/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a> ·{' '}
+              <a href="/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
             </dd>
           </div>
           <div class="kv" data-motion-reveal>
@@ -191,104 +247,9 @@ import { profile } from '../data/profile';
       <div class="foot__links">
         <button type="button" class="foot__btn" data-copy-email={profile.email}>{profile.email}</button>
         <a href={`tel:${profile.phoneHref}`}>{profile.phone}</a>
+        <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </footer>
   </div>
-
-  <!-- Minimal Image Lightbox -->
-  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
-    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
-      ×
-    </button>
-    <img src="" alt="" data-lightbox-img />
-  </dialog>
-
-  <!-- Minimal Clipboard Toast -->
-  <div class="toast" role="status" aria-live="polite" data-toast>
-    <span class="toast__check" aria-hidden="true">✓</span>
-    <span data-toast-text>Copied oktayelipek@gmail.com</span>
-  </div>
-
-  <script>
-    import { animate } from 'motion/mini';
-    import { inView } from 'motion';
-
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('motion-ready');
-      inView(
-        '[data-motion-reveal]',
-        (element) => {
-          animate(
-            element,
-            { opacity: [0, 1], transform: ['translateY(12px)', 'translateY(0px)'] },
-            { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
-          );
-        },
-        { amount: 0.08 },
-      );
-    }
-
-    (function () {
-      var toast = document.querySelector('[data-toast]');
-      var toastText = document.querySelector('[data-toast-text]');
-      var timer;
-
-      function showToast(email) {
-        if (!toast) return;
-        if (toastText) toastText.textContent = 'Copied ' + email;
-        toast.classList.add('is-visible');
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 1900);
-      }
-
-      function copyText(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          return navigator.clipboard.writeText(text);
-        }
-        return new Promise(function (resolve) {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          resolve();
-        });
-      }
-
-      document.querySelectorAll('[data-copy-email]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          var email = el.dataset.copyEmail;
-          if (!email) return;
-          copyText(email).then(function () {
-            el.classList.add('is-copied');
-            showToast(email);
-            setTimeout(function () {
-              el.classList.remove('is-copied');
-            }, 1200);
-          });
-        });
-      });
-
-      var lb = document.querySelector('[data-lightbox-dialog]');
-      var lbImg = document.querySelector('[data-lightbox-img]');
-      if (lb && lbImg) {
-        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            lbImg.src = btn.dataset.lightbox;
-            lbImg.alt = btn.dataset.lightboxAlt || '';
-            lb.showModal();
-          });
-        });
-        lb.addEventListener('click', function (e) {
-          if (e.target === lb) lb.close();
-        });
-      }
-    })();
-  </script>
 </Layout>

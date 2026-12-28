@@ -1,0 +1,127 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/profile';
+---
+
+<Layout
+  title="Tinyman Design Library | Oktay Elipek"
+  description="Building the Tinyman Design Library at Hipo so a 5-person design team could produce consistent outputs across the Algorand DEX."
+>
+  <div class="page">
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>Tinyman</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-kicker">Tinyman · via Hipo · 2021 - 2023</div>
+      <h1 class="case-title">Tinyman Design Library: Moving from a solo designer setup to a shared 5-person system</h1>
+      <p class="case-summary">
+        Tinyman is a decentralized trading protocol built on the Algorand blockchain. My main responsibility was to end the solo designer approach on the ongoing product and build a shared Figma library so anyone on the 5-person design team could produce the same outputs easily.
+      </p>
+
+      <dl class="case-meta">
+        <div>
+          <dt>Small Team</dt>
+          <dd>Oktay Elipek, Ertekin Erdin</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Web App (Algorand DEX)</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Library Architecture · Variants · Components</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section class="case-section">
+        <h2>The problem</h2>
+        <p>
+          As Tinyman grew, relying on a single designer's files no longer scaled. Five designers needed to work on the product in parallel without creating inconsistent screens or re-drawing common states from scratch.
+        </p>
+        <p>
+          At the same time, DeFi flows on Algorand have complex intermediate states (asset opt-ins, pending wallet signatures, confirmations with AlgoExplorer links, and failed transactions) that had to stay clear and predictable across the app.
+        </p>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/tinyman/tinyman.png"
+            data-lightbox-alt="Tinyman Figma component library sheet showing Opt-in ALGO states, swap buttons, toggles, liquidity sliders, Pera verification badges, selectboxes, banners, and button matrix"
+          >
+            <img
+              src="/work/tinyman/tinyman.png"
+              alt="Tinyman Figma component library sheet showing Opt-in ALGO states, swap buttons, toggles, liquidity sliders, Pera verification badges, selectboxes, banners, and button matrix"
+              width="2560"
+              height="3686"
+              loading="eager"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Full Tinyman Figma component sheet: transaction state cards, liquidity sliders, Pera trust badges, selectboxes, wallet signing tooltips, contract notices, and color button variants.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <ul>
+          <li><strong>Library architecture:</strong> Structured the Figma component library so any designer on the 5-person team could jump in and find the right pattern fast.</li>
+          <li><strong>Variants and reusable components:</strong> Built systematic button matrices, toggles, selectboxes, checkboxes, swap actions, and liquidity sliders with preset percentages (25%, 50%, 75%, Max).</li>
+          <li><strong>DeFi trust and transaction patterns:</strong> Standardized pending, completed (with transaction hash and AlgoExplorer link), failed, and wallet-signing states alongside Pera asset verification badges (Trusted, Verified, Suspicious, Clawback) and contract notices.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Outcome</h2>
+        <p>
+          Replaced the ad-hoc solo setup with a shared Figma library used across the 5-person design team and shipped consistently across Tinyman web.
+        </p>
+      </section>
+    </main>
+
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/origon">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">BtcTurk · Origon</span>
+      </a>
+      <a href="/work/meld-gold" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">Meld Gold</span>
+      </a>
+    </nav>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
+    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
+      ×
+    </button>
+    <img src="" alt="" data-lightbox-img />
+  </dialog>
+
+  <script>
+    (function () {
+      var lb = document.querySelector('[data-lightbox-dialog]');
+      var lbImg = document.querySelector('[data-lightbox-img]');
+      if (lb && lbImg) {
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            lbImg.src = btn.dataset.lightbox;
+            lbImg.alt = btn.dataset.lightboxAlt || '';
+            lb.showModal();
+          });
+        });
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) lb.close();
+        });
+      }
+    })();
+  </script>
+</Layout>

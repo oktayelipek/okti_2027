@@ -1,0 +1,91 @@
+---
+import { profile } from '../data/profile';
+
+interface Props {
+  isHome?: boolean;
+  activeNav?: 'work' | 'experience' | 'about';
+}
+
+const { isHome = false, activeNav } = Astro.props;
+const workHref = isHome ? '#work' : '/#work';
+const expHref = isHome ? '#holdings' : '/#holdings';
+const aboutHref = isHome ? '#writing' : '/#writing';
+---
+
+<header class="top" id="top">
+  <a href={isHome ? '#top' : '/'} class="identity identity--brand" aria-label="Oktay Elipek home">
+    <svg class="brand-mark" width="51" height="34" viewBox="0 0 575 384" fill="none" aria-hidden="true">
+      <path d="M574.5 383.5C549.352 383.5 524.45 378.547 501.216 368.923C477.982 359.299 456.871 345.193 439.089 327.411C421.307 309.629 407.201 288.518 397.577 265.284C387.953 242.05 383 217.148 383 192L574.5 192L574.5 383.5Z" fill="#171717"/>
+      <path d="M574 0C574 25.1481 569.047 50.05 559.423 73.2839C549.799 96.5177 535.693 117.629 517.911 135.411C500.129 153.193 479.018 167.299 455.784 176.923C432.55 186.547 407.648 191.5 382.5 191.5L382.5 0H574Z" fill="#171717"/>
+      <circle cx="191.5" cy="192" r="191.5" fill="#171717"/>
+    </svg>
+    <div>
+      {isHome ? <h1>{profile.name}</h1> : <span class="identity__name">{profile.name}</span>}
+      <p>Senior Product Designer · Amsterdam</p>
+    </div>
+  </a>
+
+  <nav class="nav" aria-label="Navigation">
+    <a href={workHref} class={activeNav === 'work' ? 'is-active' : undefined}>Work</a>
+    <a href={expHref} class={activeNav === 'experience' ? 'is-active' : undefined}>Experience</a>
+    <a href={aboutHref} class={activeNav === 'about' ? 'is-active' : undefined}>About</a>
+    <button type="button" class="nav__btn" data-copy-email={profile.email}>Email</button>
+  </nav>
+</header>
+
+<div class="toast" role="status" aria-live="polite" data-toast>
+  <span class="toast__check" aria-hidden="true">✓</span>
+  <span data-toast-text>Copied {profile.email}</span>
+</div>
+
+<script>
+  (function () {
+    if (window.__oktiCopyInit) return;
+    window.__oktiCopyInit = true;
+
+    var toast = document.querySelector('[data-toast]');
+    var toastText = document.querySelector('[data-toast-text]');
+    var timer;
+
+    function showToast(email) {
+      if (!toast) return;
+      if (toastText) toastText.textContent = 'Copied ' + email;
+      toast.classList.add('is-visible');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        toast.classList.remove('is-visible');
+      }, 1900);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        resolve();
+      });
+    }
+
+    document.querySelectorAll('[data-copy-email]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var email = el.dataset.copyEmail;
+        if (!email) return;
+        copyText(email).then(function () {
+          el.classList.add('is-copied');
+          showToast(email);
+          setTimeout(function () {
+            el.classList.remove('is-copied');
+          }, 1200);
+        });
+      });
+    });
+  })();
+</script>

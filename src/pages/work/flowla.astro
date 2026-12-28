@@ -1,0 +1,346 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/profile';
+
+const platformScreens = [
+  {
+    id: 'workflows',
+    label: 'Workflow Builder',
+    src: '/work/flowla/otomasyon.png',
+    width: 2560,
+    height: 1536,
+    note: 'Visual AutoPilot editor for connecting CRM triggers (like Attio deal stage changes) to room sections, webhooks, and handoff rules.',
+  },
+  {
+    id: 'reports',
+    label: 'Engagement Reports',
+    src: '/work/flowla/reports engagements trenst.png',
+    width: 2560,
+    height: 1536,
+    note: 'Analytics dashboard tracking multi-threading rate, single-threaded risk, economic buyers, champions, and daily room engagement.',
+  },
+  {
+    id: 'billing',
+    label: 'Plans & Billing',
+    src: '/work/flowla/plans and billing.png',
+    width: 2560,
+    height: 1536,
+    note: 'Credit-based AI SaaS billing page showing active seats, monthly credit usage, shared credit pools, and tier comparison.',
+  },
+  {
+    id: 'emails',
+    label: 'Email Templates',
+    src: '/work/flowla/settings emails.png',
+    width: 2560,
+    height: 1536,
+    note: 'Template editor with inline variables (flow title, company name) and live embedded room preview cards.',
+  },
+];
+---
+
+<Layout
+  title="Flowla Case Study | Oktay Elipek"
+  description="Sole product designer for Flowla: building design infrastructure from scratch, simplifying dense Deal Pulse analytics, and shipping REX AI and AutoPilot workflows in weekly sprints."
+>
+  <div class="page">
+    <SiteHeader activeNav="work" />
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span>Flowla</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-kicker">Flowla · via Okti · 2024 - 2026</div>
+      <h1 class="case-title">Flowla: Building design foundations for an AI-native B2B revenue platform</h1>
+      <p class="case-summary">
+        I was responsible for all product design at Flowla, working directly with the Product Owner in weekly sprints. When I joined, the product had been built engineering-first with almost no design investment yet. That gave me a clean slate to set up proper design foundations and ship visible improvements across rooms, Deal Pulse, AutoPilot workflows, and REX.
+      </p>
+
+      <dl class="case-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>Sole Product Designer (via Okti)</dd>
+        </div>
+        <div>
+          <dt>Cadence</dt>
+          <dd>Weekly sprints with Product Owner</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>Live in production</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section class="case-section">
+        <h2>Starting point: Engineering-first, no design infrastructure</h2>
+        <p>
+          Flowla had moved fast on engineering, but there was no shared design structure behind the screens. That turned out to be a great environment to work in: putting proper foundations, components, and consistent patterns in place meant every change had an immediate effect on the product.
+        </p>
+        <p>
+          Working closely with the Product Owner in weekly sprints, I rebuilt core workflows step by step while also preparing the design system and AI workflows so new features could ship without slowing the team down.
+        </p>
+      </section>
+
+      <section class="case-section">
+        <h2>Solving information density in Deal Pulse</h2>
+        <p>
+          The hardest UX problem on the product was Deal Pulse. Sales teams needed to see a deal score, surfaced risks and blockers (such as competitor bias or missing SOC 2 reports), engagement trends over time, and individual stakeholder activity all in one view.
+        </p>
+        <p>
+          Early versions felt crowded and hard to scan. It took multiple iterations to break the data into a clear visual hierarchy: a compact left column for ownership, a 5-point Deal Score ("Why this score?"), and grouped blockers, paired with a wider right column for the engagement curve and expandable per-contact timelines.
+        </p>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/flowla/pulse.png"
+            data-lightbox-alt="Flowla Deal Pulse screen showing 2.5 out of 5 Deal Score, Risk and Blockers, engagement chart, and stakeholder activity"
+          >
+            <img
+              src="/work/flowla/pulse.png"
+              alt="Flowla Deal Pulse screen showing 2.5 out of 5 Deal Score, Risk and Blockers, engagement chart, and stakeholder activity"
+              width="2560"
+              height="1536"
+              loading="eager"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Deal Pulse: iterated across multiple rounds to make dense deal scoring, blockers, and stakeholder activity easy to scan.</figcaption>
+        </figure>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/flowla/Rooms lists.png"
+            data-lightbox-alt="Flowla Rooms list view with saved filters, CRM stage, deal score, and room progress cards"
+          >
+            <img
+              src="/work/flowla/Rooms lists.png"
+              alt="Flowla Rooms list view with saved filters, CRM stage, deal score, and room progress cards"
+              width="2560"
+              height="1536"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Rooms workspace: saved views (At risk, Stalled, My hot deals), CRM stage filters, deal scores, and completion bars.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>REX: Human-in-the-loop AI across the product</h2>
+        <p>
+          For REX, Flowla's in-product AI assistant, I designed both a dedicated chat workspace and an in-context side panel inside each room. When a user asks REX to create a room or rewrite a welcome page, the assistant asks clarifying questions (such as which template to use) and shows a live preview card with explicit Create and Cancel buttons before applying changes.
+        </p>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/flowla/Rex chat.png"
+            data-lightbox-alt="REX AI chat interface creating a new room with an inline preview card and explicit Create room / Cancel actions"
+          >
+            <img
+              src="/work/flowla/Rex chat.png"
+              alt="REX AI chat interface creating a new room with an inline preview card and explicit Create room / Cancel actions"
+              width="2560"
+              height="1536"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>REX chat: inline preview card with explicit Create room and Cancel controls before executing an action.</figcaption>
+        </figure>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/flowla/rooms detail.png"
+            data-lightbox-alt="Inside a Bitly and Intuit evaluation room with the Ask REX side panel rewriting room copy"
+          >
+            <img
+              src="/work/flowla/rooms detail.png"
+              alt="Inside a Bitly and Intuit evaluation room with the Ask REX side panel rewriting room copy"
+              width="2560"
+              height="1536"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>In-context Ask REX panel inside a live evaluation room, rewriting page content next to the room outline.</figcaption>
+        </figure>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/flowla/rex logo.png"
+            data-lightbox-alt="Meet REX mascot and brand tile"
+          >
+            <img
+              src="/work/flowla/rex logo.png"
+              alt="Meet REX mascot and brand tile"
+              width="2560"
+              height="1536"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Meet REX character identity.</figcaption>
+        </figure>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/flowla/109.png"
+            data-lightbox-alt="REX launch campaign in London across Underground posters, black cabs, and physical standees"
+          >
+            <img
+              src="/work/flowla/109.png"
+              alt="REX launch campaign in London across Underground posters, black cabs, and physical standees"
+              width="2560"
+              height="1536"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption>REX live in the wild: London Underground posters, black cabs, and launch events.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>Automation, analytics &amp; workspace settings</h2>
+        <p>
+          Alongside Rooms, Pulse, and REX, I designed the supporting B2B SaaS surfaces so teams can automate CRM handoffs, monitor engagement trends, manage AI credit plans, and customize customer emails. Switch tabs below to inspect each screen:
+        </p>
+
+        <div class="role-switcher" data-role-switcher>
+          <div class="role-tabs" role="tablist" aria-label="Flowla platform screens">
+            {platformScreens.map((s, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`role-tab ${idx === 0 ? 'is-active' : ''}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-role-btn={s.id}
+                data-src={s.src}
+                data-note={s.note}
+                data-label={s.label}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="role-bar">
+            <p class="role-note" data-role-note>{platformScreens[0].note}</p>
+          </div>
+
+          <button
+            type="button"
+            class="work-shot role-frame"
+            data-lightbox={platformScreens[0].src}
+            data-lightbox-alt={`Flowla ${platformScreens[0].label}`}
+            data-role-zoom
+          >
+            <img
+              src={platformScreens[0].src}
+              alt={`Flowla ${platformScreens[0].label}`}
+              width={platformScreens[0].width}
+              height={platformScreens[0].height}
+              loading="lazy"
+              decoding="async"
+              data-role-img
+            />
+          </button>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Outcome</h2>
+        <p>
+          Through continuous weekly sprints with the Product Owner and engineering team, Flowla moved from an engineering-only interface to a structured, design-led product. The redesigned platform, Deal Pulse, AutoPilot workflows, and REX are live in production serving B2B sales and customer success teams today.
+        </p>
+      </section>
+    </main>
+
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="/work/originals-only">
+        <span class="case-pager__label">← Previous</span>
+        <span class="case-pager__title">Originals Only</span>
+      </a>
+      <a href="/work/origon" class="case-pager__next">
+        <span class="case-pager__label">Next →</span>
+        <span class="case-pager__title">BtcTurk · Origon</span>
+      </a>
+    </nav>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
+    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
+      ×
+    </button>
+    <img src="" alt="" data-lightbox-img />
+  </dialog>
+
+  <script>
+    (function () {
+      var switcher = document.querySelector('[data-role-switcher]');
+      if (switcher) {
+        var tabs = switcher.querySelectorAll('[data-role-btn]');
+        var img = switcher.querySelector('[data-role-img]');
+        var note = switcher.querySelector('[data-role-note]');
+        var zoomBtn = switcher.querySelector('[data-role-zoom]');
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+
+            var src = tab.dataset.src || '';
+            var label = tab.dataset.label || '';
+            var text = tab.dataset.note || '';
+
+            if (img) {
+              img.src = src;
+              img.alt = 'Flowla ' + label;
+            }
+            if (note) note.textContent = text;
+            if (zoomBtn) {
+              zoomBtn.dataset.lightbox = src;
+              zoomBtn.dataset.lightboxAlt = 'Flowla ' + label;
+            }
+          });
+        });
+      }
+
+      var lb = document.querySelector('[data-lightbox-dialog]');
+      var lbImg = document.querySelector('[data-lightbox-img]');
+      if (lb && lbImg) {
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            lbImg.src = btn.dataset.lightbox;
+            lbImg.alt = btn.dataset.lightboxAlt || '';
+            lb.showModal();
+          });
+        });
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) lb.close();
+        });
+      }
+    })();
+  </script>
+</Layout>

@@ -30,7 +30,7 @@ const structuredData = {
       name: title,
       description,
       inLanguage: 'en',
-      dateModified: '2026-12-01',
+      dateModified: '2026-12-28',
       isPartOf: { '@id': `${profile.websiteUrl}/#website` },
       mainEntity: { '@id': `${profile.websiteUrl}/#person` },
     },
@@ -127,5 +127,65 @@ const structuredData = {
   </head>
   <body>
     <slot />
+
+    <button
+      type="button"
+      class="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      data-back-to-top
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M8 12.5V3.5M8 3.5L4 7.5M8 3.5L12 7.5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <script>
+      import { animate } from 'motion/mini';
+      import { inView, stagger } from 'motion';
+
+      var topBtn = document.querySelector('[data-back-to-top]');
+      if (topBtn) {
+        var toggleTopBtn = function () {
+          topBtn.classList.toggle('is-visible', window.scrollY > 420);
+        };
+        window.addEventListener('scroll', toggleTopBtn, { passive: true });
+        toggleTopBtn();
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-ready');
+
+        var heroEls = document.querySelectorAll('[data-motion-hero]');
+        if (heroEls.length > 0) {
+          animate(
+            heroEls,
+            { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] },
+            { duration: 0.55, delay: stagger(0.065), ease: [0.22, 1, 0.36, 1] },
+          );
+        }
+
+        inView(
+          '[data-motion-reveal], .case-section, .case-pager',
+          (element) => {
+            animate(
+              element,
+              { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0px)'] },
+              { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
+            );
+          },
+          { amount: 0.08 },
+        );
+      }
+    </script>
   </body>
 </html>
