@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { profile } from '../../data/profile';
+---
+
+<Layout
+  title="Tinyman Design Library | Oktay Elipek"
+  description="Building the Tinyman Design Library at Hipo so a 5-person design team could produce consistent outputs across the Algorand DEX."
+>
+  <div class="page">
+    <a href="/" class="back-link">← Back to okti.design</a>
+
+    <header class="case-header">
+      <div class="case-kicker">Tinyman · via Hipo · 2021 - 2023</div>
+      <h1 class="case-title">Tinyman Design Library: Moving from a solo designer setup to a shared 5-person system</h1>
+      <p class="case-summary">
+        Tinyman is a decentralized trading protocol built on the Algorand blockchain. My main responsibility was to end the solo designer approach on the ongoing product and build a shared Figma library so anyone on the 5-person design team could produce the same outputs easily.
+      </p>
+
+      <dl class="case-meta">
+        <div>
+          <dt>Small Team</dt>
+          <dd>Oktay Elipek, Ertekin Erdin</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Web App (Algorand DEX)</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Library Architecture · Variants · Components</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section class="case-section">
+        <h2>The problem</h2>
+        <p>
+          As Tinyman grew, relying on a single designer's files no longer scaled. Five designers needed to work on the product in parallel without creating inconsistent screens or re-drawing common states from scratch.
+        </p>
+        <p>
+          At the same time, DeFi flows on Algorand have complex intermediate states (asset opt-ins, pending wallet signatures, confirmations with AlgoExplorer links, and failed transactions) that had to stay clear and predictable across the app.
+        </p>
+
+        <figure class="case-figure">
+          <button
+            type="button"
+            class="work-shot"
+            data-lightbox="/work/tinyman.png"
+            data-lightbox-alt="Tinyman Figma component library showing Opt-in ALGO states, swap buttons, toggles, liquidity slider, and button matrix"
+          >
+            <img
+              src="/work/tinyman.png"
+              alt="Tinyman Figma component library showing Opt-in ALGO states, swap buttons, toggles, liquidity slider, and button matrix"
+              width="1024"
+              height="517"
+              loading="eager"
+              decoding="async"
+            />
+          </button>
+          <figcaption>Tinyman Figma component library: transaction status cards, swap controls, liquidity removal slider, and button variants.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section">
+        <h2>What I built</h2>
+        <ul>
+          <li><strong>Library architecture:</strong> Structured the Figma component library so any designer on the 5-person team could jump in and find the right pattern fast.</li>
+          <li><strong>Variants and reusable components:</strong> Built systematic button matrices, toggles, swap actions, and liquidity sliders with preset percentages (25%, 50%, 75%, Max).</li>
+          <li><strong>Transaction state patterns:</strong> Standardized pending, completed (with transaction hash and AlgoExplorer link), and failed cards for ALGO opt-ins and swaps.</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Outcome</h2>
+        <p>
+          Replaced the ad-hoc solo setup with a shared Figma library used across the 5-person design team and shipped consistently across Tinyman web.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a href="/work/meld-gold">Next: Meld Gold →</a>
+      <div class="foot__links">
+        <a href="/">All work</a>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
+    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
+      ×
+    </button>
+    <img src="" alt="" data-lightbox-img />
+  </dialog>
+
+  <script>
+    (function () {
+      var lb = document.querySelector('[data-lightbox-dialog]');
+      var lbImg = document.querySelector('[data-lightbox-img]');
+      if (lb && lbImg) {
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            lbImg.src = btn.dataset.lightbox;
+            lbImg.alt = btn.dataset.lightboxAlt || '';
+            lb.showModal();
+          });
+        });
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) lb.close();
+        });
+      }
+    })();
+  </script>
+</Layout>

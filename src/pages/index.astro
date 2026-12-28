@@ -1,10 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { profile } from '../data/profile';
+
+const featuredCases = profile.cases.filter((c) => Boolean(c.image));
 ---
 
 <Layout>
-  <div class="page">
+  <div class="page page--wide">
     <!-- Minimal Header -->
     <header class="top" id="top">
       <div class="identity">
@@ -15,24 +17,20 @@ import { profile } from '../data/profile';
       <nav class="nav" aria-label="Navigation">
         <a href="#work">Work</a>
         <a href="#holdings">Experience</a>
-        <a href="#writing">Writing</a>
+        <a href="#writing">About</a>
         <button type="button" class="nav__btn" data-copy-email={profile.email}>Email</button>
       </nav>
     </header>
 
     <main>
       <!-- Intro -->
-      <section class="intro" data-motion-reveal>
+      <section class="intro intro--editorial" data-motion-reveal>
         <p class="intro__lead">
-          I build product design systems that connect Figma, code, and AI-assisted workflows.
+          Product designer building clear interfaces, design systems, and AI-ready workflows.
         </p>
 
-        <p>
-          Senior Product Designer based in Amsterdam with <strong>14+ years</strong> across fintech, e-commerce, and mobile. At <strong>iyzico</strong>, I worked on payment products and a design system used by <strong>40,000+ websites</strong>. At <strong>Hipo</strong>, I designed web3 and fintech products including <strong>Tinyman</strong> and <strong>Meld Gold</strong>.
-        </p>
-
-        <p>
-          At <strong>BtcTurk</strong>, I built <strong>Origon</strong>: a design system documented for product teams and AI agents, with Figma-grounded guidelines and reusable skills. At <strong>Flowla</strong>, I worked on AI adaptation. Across both, I pair design libraries and tokens with machine-readable specifications so AI-assisted work can follow the same product rules. Currently open to Senior Product Designer roles in Amsterdam.
+        <p class="intro__body">
+          14+ years across fintech, e-commerce, and mobile. Recently built <strong>Origon</strong> for <strong>BtcTurk</strong> and worked with <strong>Flowla</strong>. Earlier at <strong>Hipo</strong> (Tinyman, Meld Gold), <strong>iyzico</strong> (40,000+ stores), and <strong>WeekCal</strong>. Open to Senior &amp; Lead Product Designer roles (Amsterdam / Remote).
         </p>
 
         <div class="links">
@@ -47,112 +45,82 @@ import { profile } from '../data/profile';
           <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">Medium</a>
-          <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a>
         </div>
       </section>
 
-      <!-- Selected Work -->
+      <!-- Selected Case Studies -->
       <section class="block" id="work" aria-labelledby="heading-work">
         <div class="block__title">
           <h2 id="heading-work">Selected Work</h2>
-          <span>Click to expand</span>
+          <span>Case studies</span>
         </div>
 
-        <div class="list">
-          {profile.cases.map((c, idx) => (
-            <details class="item" data-motion-reveal open={Boolean(c.image)}>
-              <summary>
-                <span class="item__main">
-                  <span class="item__name">{c.company}</span>
-                  <span class="item__sub">{c.title}</span>
-                </span>
-                <span class="item__meta">{c.years}</span>
-              </summary>
-
-              <div class="item__body">
-                {c.image && (
-                  <button
-                    type="button"
-                    class="work-shot"
-                    data-lightbox={c.image}
-                    data-lightbox-alt={c.imageAlt || c.title}
-                    aria-label={`Zoom ${c.company} preview`}
-                  >
-                    <img
-                      src={c.image}
-                      alt={c.imageAlt || c.title}
-                      width={c.imageWidth}
-                      height={c.imageHeight}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  </button>
-                )}
-                <p>{c.brief.challenge}</p>
-                <ul>
-                  {c.brief.approach.map((step) => (
-                    <li>{step}</li>
-                  ))}
-                </ul>
-                <p class="item__note">
-                  Outcome: {c.brief.outcome}
-                </p>
-                {c.resources && (
-                  <div class="item__resources" aria-label={`${c.company} resources`}>
-                    {c.resources.map((resource) => (
-                      <a href={resource.href} target="_blank" rel="noopener noreferrer">
-                        {resource.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
+        <div class="case-stack">
+          {featuredCases.map((c, idx) => (
+            <a href={c.caseUrl || '#'} class="case-row" data-motion-reveal>
+              <div class="case-row__media">
+                <img
+                  src={c.image}
+                  alt={c.imageAlt || c.title}
+                  width={c.imageWidth}
+                  height={c.imageHeight}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
               </div>
-            </details>
+              <div class="case-row__info">
+                <div class="case-row__head">
+                  <h3 class="case-row__title">{c.company}</h3>
+                  <span class="case-row__years">{c.years}</span>
+                </div>
+                <p class="case-row__sub">{c.title}</p>
+              </div>
+            </a>
           ))}
         </div>
       </section>
 
-      <!-- Experience (#holdings) -->
+      <!-- Experience -->
       <section class="block" id="holdings" aria-labelledby="heading-experience">
         <div class="block__title">
           <h2 id="heading-experience">Experience</h2>
           <span>2012 - 2026</span>
         </div>
 
-        <div class="list">
+        <ul class="exp-rows">
           {profile.holdings.map((h) => (
-            <details class="item" data-motion-reveal>
-              <summary>
-                <span class="item__main">
-                  <span class="item__name">{h.company}</span>
-                  <span class="item__sub">{h.role}</span>
+            <li class="exp-row" data-motion-reveal>
+              <div class="exp-row__head">
+                <span class="exp-row__main">
+                  <strong class="exp-row__company">{h.company}</strong>
+                  <span class="exp-row__role">{h.role}</span>
                 </span>
-                <span class="item__meta">{h.years}</span>
-              </summary>
-
-              <div class="item__body">
-                <p>{h.summary}</p>
-                <ul>
-                  {h.highlights.map((pt) => (
-                    <li>{pt}</li>
-                  ))}
-                </ul>
-                <p class="item__note">{h.location} · {h.outcome}</p>
+                <span class="exp-row__meta">{h.years} · {h.location}</span>
               </div>
-            </details>
+              <p class="exp-row__note">{h.outcome}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <!-- Writing & Background -->
+      <!-- About, Side Projects & Writing -->
       <section class="block" id="writing" aria-labelledby="heading-writing">
         <div class="block__title">
-          <h2 id="heading-writing">Writing &amp; Background</h2>
+          <h2 id="heading-writing">Side Projects &amp; Background</h2>
         </div>
 
         <dl class="rows">
           <div class="kv" data-motion-reveal>
-            <dt>Publication</dt>
+            <dt>Open Source</dt>
+            <dd>
+              <a href="https://github.com/oktayelipek/supaback" target="_blank" rel="noopener noreferrer">
+                SupaBack
+              </a>{' '}
+              <span>(Self-hosted automated backup tool for Supabase free-tier users, Go + React + Docker)</span>
+            </dd>
+          </div>
+          <div class="kv" data-motion-reveal>
+            <dt>Writing</dt>
             <dd>
               <a href={profile.mediumUrl} target="_blank" rel="noopener noreferrer">
                 Kiki &amp; Bouba Effekt on Typography
@@ -161,15 +129,11 @@ import { profile } from '../data/profile';
             </dd>
           </div>
           <div class="kv" data-motion-reveal>
-            <dt>Focus</dt>
-            <dd>AI-Ready Design Systems (DESIGN.md &amp; Agent Skills), Fintech &amp; Payments, UX Strategy</dd>
-          </div>
-          <div class="kv" data-motion-reveal>
-            <dt>AI Environment</dt>
+            <dt>Site Spec</dt>
             <dd>
               <a href="/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a> ·{' '}
-              <a href="/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>{' '}
-              <span>(Spec and agent skill for this site)</span>
+              <a href="/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a> ·{' '}
+              <a href="https://github.com/oktayelipek/okti_2027" target="_blank" rel="noopener noreferrer">GitHub</a>
             </dd>
           </div>
           <div class="kv" data-motion-reveal>
@@ -197,14 +161,6 @@ import { profile } from '../data/profile';
       </div>
     </footer>
   </div>
-
-  <!-- Minimal Image Lightbox -->
-  <dialog class="lightbox" data-lightbox-dialog aria-label="Full size project preview">
-    <button type="button" class="lightbox__close" aria-label="Close preview" onclick="this.closest('dialog').close()">
-      ×
-    </button>
-    <img src="" alt="" data-lightbox-img />
-  </dialog>
 
   <!-- Minimal Clipboard Toast -->
   <div class="toast" role="status" aria-live="polite" data-toast>
@@ -276,21 +232,6 @@ import { profile } from '../data/profile';
           });
         });
       });
-
-      var lb = document.querySelector('[data-lightbox-dialog]');
-      var lbImg = document.querySelector('[data-lightbox-img]');
-      if (lb && lbImg) {
-        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            lbImg.src = btn.dataset.lightbox;
-            lbImg.alt = btn.dataset.lightboxAlt || '';
-            lb.showModal();
-          });
-        });
-        lb.addEventListener('click', function (e) {
-          if (e.target === lb) lb.close();
-        });
-      }
     })();
   </script>
 </Layout>

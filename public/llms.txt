@@ -10,7 +10,8 @@ Senior Product Designer based in Amsterdam, Netherlands, with 14+ years of exper
 
 ## Selected Clients & Experience
 
-- Okti (Dec 2023 - Nov 2026, Amsterdam): Product Designer. Built Origon (origon.vercel.app) for BtcTurk and worked with Flowla on AI-ready design systems, DESIGN.md specs, and agent skill files.
+- Okti (Dec 2023 - Nov 2026, Amsterdam): Product Designer. Built Origon (origon.vercel.app, 37 components, 19 modules, 6 brand/theme modes, Figma Code Connect, and 3 AI agent skills) for BtcTurk, and worked with Flowla on AI-ready design systems.
+- SupaBack (2026, Open Source): Self-hosted automated backup tool for Supabase free-tier users built in Go, React, SQLite, and Docker (github.com/oktayelipek/supaback).
 - Hipo (Dec 2020 - May 2023, Spain / Remote): Product Designer. Tinyman (Algorand DEX design system and swap flows), Meld Gold (mobile trading app for tokenized gold, silver, and crypto), Pera Wallet, Originals Only.
 - iyzico (Aug 2019 - Oct 2020, Istanbul): Product Designer. Shared payment design system, Checkout Form (40,000+ e-commerce websites), Pay with iyzico, iyzico Wallet for unbanked and underbanked users.
 - WeekCal B.V. (Nov 2018 - Apr 2019, Amsterdam): UI & UX Designer. Native macOS and iOS calendar apps, Apple App Store Featured App and Editor's Pick.
@@ -20,6 +21,7 @@ Senior Product Designer based in Amsterdam, Netherlands, with 14+ years of exper
 ## Machine-Readable Files
 
 - Portfolio: https://okti.design/
+- Origon Case Study: https://okti.design/work/origon
 - Design Specification: https://okti.design/DESIGN.md
 - Agent Skill: https://okti.design/SKILL.md
 - Sitemap: https://okti.design/sitemap.xml
